@@ -80,7 +80,11 @@ This creates `build/Pixel Display.app`. Two more scripts:
 | `Resources` | Translations |
 | `installer` | Instructions and window layout of the DMG |
 
-Translations, new presets and reports about other display sizes are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
+## Feedback
+
+[Suggestions are welcome :-)](../../issues/new/choose) In English or German, whether it is an idea, a wish or a bug.
+
+Translations, new presets and reports about other display sizes help too, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License and credits
 
