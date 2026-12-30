@@ -1,0 +1,30 @@
+/* Texte der Presets auf dem Display. | trennt die beiden Zeilen, {n} und {y} stehen für Tage und Jahr.
+   Kurz halten: Ein Zeichen braucht etwa 6 der 64 Pixel. ./test.sh meldet zu lange Texte. */
+"Prosit|Neujahr!" = "Bonne|année !";
+"Prost!" = "Santé !";
+"Viel|Glück" = "Bonne|chance";
+"Prosit|{y}!" = "Bonne|{y} !";
+"{y} in|1 Tag" = "{y} dans|1 jour";
+"{y} in|{n} Tagen" = "{y} dans|{n} jours";
+"Hab dich|lieb" = "Je|t’aime";
+"Fasching!" = "Carnaval !";
+"Frohe|Ostern" = "Bonnes|Pâques";
+"Happy|Halloween" = "Joyeux|Halloween";
+"Alles|Gute!" = "Bon|anniv’ !";
+"Danke!" = "Merci !";
+"Willkommen" = "Bienvenue";
+"Kaffee|Pause" = "Pause|café";
+"Gleich|zurück" = "Retour|bientôt";
+"Bitte|Ruhe" = "Silence|SVP";
+"Feier|abend" = "Fin de|journée";
+"Frohe|Weihnachten" = "Joyeux|Noël";
+"Heute ist|Weihnacht" = "C’est|Noël !";
+"Noch 1|Tag" = "Noël|J-1";
+"Noch {n}|Tage" = "Noël|J-{n}";
+
+/* Eigene Countdowns. Bei zwei Fassungen ist die zweite die kurze, falls der Platz nicht reicht. */
+"heute!" = "c’est là !";
+"morgen" = "demain";
+"gestern" = "hier";
+"in {n} Tagen|{n} Tage" = "dans {n} jours|{n} jours";
+"vor {n} Tagen|+{n} Tage" = "il y a {n} jours|+{n} jours";

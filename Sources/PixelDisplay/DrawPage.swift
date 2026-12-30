@@ -33,7 +33,7 @@ final class DrawModel: ObservableObject {
     private func remember() { history.append(canvas); if history.count > 100 { history.removeFirst() } }
     private func apply(_ new: PixelBuffer, _ link: DisplayLink) {
         if live {
-            link.onOtherContent?()
+            link.occupy(0, screen: 0)
             var diff = [Int: RGB]()
             for i in new.pixels.indices where new.pixels[i] != canvas.pixels[i] { diff[i] = new.pixels[i] }
             if !diff.isEmpty { link.sendPixels(diff, width: new.width) }

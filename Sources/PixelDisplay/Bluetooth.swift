@@ -28,8 +28,19 @@ final class DisplayLink: NSObject, ObservableObject {
     var size: DisplaySize { manualSize ?? detected ?? DisplaySize(64, 16) }
     var isConnected: Bool { if case .connected = state { return true }; return false }
 
-    /// Meldet, dass ein anderer Inhalt gesendet wird als der laufende Automatik-Modus.
-    var onOtherContent: (() -> Void)?
+    /// Meldet, welcher Platz neu belegt wird, 0 für „Nur anzeigen“. Automatik-Modi beenden sich, wenn es sie betrifft.
+    var onOccupy: ((Int) -> Void)?
+    var onScreenChange: (() -> Void)?
+    /// Was gerade zu sehen ist: nil für alle Plätze im Wechsel, 0 für einen nur angezeigten Inhalt, sonst ein einzelner Platz.
+    private(set) var onScreen: Int? = UserDefaults.standard.object(forKey: "onScreen") as? Int { didSet {
+        guard onScreen != oldValue else { return }
+        UserDefaults.standard.set(onScreen, forKey: "onScreen")
+        // Zurückgehaltene Aktualisierungen nachholen.
+        DispatchQueue.main.async { self.onScreenChange?() }
+    } }
+    /// Ein Inhalt auf einem Platz wartet mit seiner Aktualisierung, solange etwas anderes zu sehen ist. Sonst würde er es verdrängen.
+    func mayUpdate(slot: Int) -> Bool { slot == 0 || onScreen == nil || onScreen == slot }
+    func occupy(_ slot: Int, screen: Int?) { onOccupy?(slot); onScreen = screen }
     /// Wartet unbegrenzt auf das zuletzt benutzte Display, statt nach 15 Sekunden aufzugeben.
     private var staysConnected: Bool { !keepers.isEmpty }
     private var keepers: Set<String> = []
@@ -111,7 +122,7 @@ final class DisplayLink: NSObject, ObservableObject {
     /// `done` läuft nur nach Bestätigung und bekommt die Kennung des Displays.
     func send(_ title: String, _ command: Command, fromMode: Bool = false, done: ((String) -> Void)? = nil) {
         guard isConnected, let id = device?.identifier.uuidString else { message = (tr("Kein Display verbunden"), true); return }
-        if !fromMode { onOtherContent?() }
+        if !fromMode { occupy(0, screen: 0) }
         Task {
             do { try await perform(command, title: title); message = (tr("{0}: erledigt", tr(title)), false); done?(id) }
             catch { message = ("\(tr(title)): \(error.localizedDescription)", true) }
@@ -121,10 +132,26 @@ final class DisplayLink: NSObject, ObservableObject {
     /// Sendet einen Inhalt und merkt ihn sich als Vorschau, falls er auf einen Speicherplatz geht.
     func send(_ title: String, _ command: Command, slot: Int, preview: @escaping @autoclosure () -> [Frame],
               fromMode: Bool = false, done: (() -> Void)? = nil) {
-        send(title, command, fromMode: fromMode) {
-            Models.shared.slots.stored(slot, title: title, frames: slot > 0 ? preview() : [], on: $0)
+        if !fromMode, isConnected { occupy(slot, screen: slot > 0 ? nil : 0) }
+        send(title, command, fromMode: true) {
+            Models.shared.slots.stored(slot, title: title, frames: slot > 0 ? preview() : [], windows: command.windows, on: $0)
             done?()
         }
+    }
+
+    /// Wie `send`, wartet aber auf die Bestätigung und liefert die Kennung des Displays.
+    func deliver(_ title: String, _ command: Command) async throws -> String {
+        guard isConnected, let id = device?.identifier.uuidString else { throw BLEError(tr("Kein Display verbunden")) }
+        try await perform(command, title: title)
+        return id
+    }
+
+    /// Zeigt alle belegten Plätze im Wechsel. Das Display macht das von selbst, wenn es einen leeren Platz zeigen soll.
+    func showAll() {
+        let slots = Models.shared.slots
+        occupy(0, screen: nil)
+        if slots.hasContent { send(tr("Alle Plätze im Wechsel"), .showSlot(slots.emptySlot), fromMode: true) }
+        else { send(tr("Anzeige leeren"), .png(PixelBuffer(size: size).png), fromMode: true) }
     }
 
     /// Befehle laufen streng nacheinander, denn Quittungen lassen sich keinem Befehl zuordnen.

@@ -56,6 +56,12 @@ public struct Command {
     init(_ bytes: [UInt8], ack: Ack = .each) { windows = [Data(bytes)]; self.ack = ack }
     init(windows: [Data]) { self.windows = windows; ack = .eachAndFinal }
 
+    /// Derselbe Inhalt für einen anderen Speicherplatz. Die Platznummer steht in jedem Fenster an Stelle 14, die Prüfsumme gilt nur den Nutzdaten.
+    public init?(content windows: [Data], slot: Int) {
+        guard !windows.isEmpty, windows.allSatisfy({ $0.count > 15 }) else { return nil }
+        self.init(windows: windows.map { var b = [UInt8]($0); b[14] = clamp(slot, 0, 255); return Data(b) })
+    }
+
     public static func deviceInfo(_ date: Date = Date()) -> Command {
         let c = Calendar.current.dateComponents([.hour, .minute, .second], from: date)
         return Command([8, 0, 1, 0x80, UInt8(c.hour!), UInt8(c.minute!), UInt8(min(c.second!, 59)), 0], ack: .none)

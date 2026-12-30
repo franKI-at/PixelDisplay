@@ -50,7 +50,17 @@ final class ClaudeModel: ObservableObject {
     @Published var minutes = UserDefaults.standard.object(forKey: "claudeMinutes") as? Int ?? 5 {
         didSet { UserDefaults.standard.set(minutes, forKey: "claudeMinutes"); if active { schedule() } }
     }
-    var onStart: () -> Void = {}
+    /// Der belegte Speicherplatz, 0 für „allein anzeigen“.
+    @Published private(set) var slot = UserDefaults.standard.integer(forKey: "claudeSlot") {
+        didSet { UserDefaults.standard.set(slot, forKey: "claudeSlot") }
+    }
+    /// Ob die Limits mit den Speicherplätzen wechseln oder allein stehen. Lief die Anzeige schon vor 0.805, bleibt sie allein.
+    @Published private(set) var rotates = UserDefaults.standard.object(forKey: "claudeRotates") as? Bool ?? !UserDefaults.standard.bool(forKey: "claudeActive") {
+        didSet { UserDefaults.standard.set(rotates, forKey: "claudeRotates") }
+    }
+    private var slots: SlotStore { Models.shared.slots }
+    private var isSending = false
+    private var resumesRotation = false
     private weak var link: DisplayLink?
     private var loop: Task<Void, Never>?
     private var activity: NSObjectProtocol?
@@ -66,7 +76,6 @@ final class ClaudeModel: ObservableObject {
         UserDefaults.standard.set(on, forKey: "claudeActive")
         link?.keepConnected(for: "claude", on)
         if on {
-            onStart()
             // Ohne das würde macOS die Aktualisierung im Hintergrund drosseln.
             activity = ProcessInfo.processInfo.beginActivity(options: .userInitiatedAllowingIdleSystemSleep, reason: "Claude-Anzeige")
             show(); schedule()
@@ -75,6 +84,36 @@ final class ClaudeModel: ObservableObject {
             if let a = activity { ProcessInfo.processInfo.endActivity(a); activity = nil }
         }
     }
+    /// Ob beim Einschalten ein Platz belegt würde, dessen Inhalt die App nicht kennt.
+    var overwritesUnknown: Bool { rotates && slots.nextFree.map { slots[$0] == nil } ?? false }
+    func turnOn() {
+        guard !active, let link else { return }
+        var n = 0
+        if rotates {
+            guard let free = slots.nextFree else { link.message = (tr("Alle 10 Speicherplätze sind belegt. Lösche zuerst einen."), true); return }
+            n = free
+        }
+        rotates = rotates // festhalten, damit die Wahl einen Neustart übersteht
+        resumesRotation = n > 0
+        link.occupy(n, screen: n > 0 ? nil : 0)
+        slot = n
+        setActive(true)
+    }
+    /// Nimmt die Limits auch vom Display.
+    func turnOff() {
+        guard active, let link else { return }
+        setActive(false)
+        guard link.isConnected else { link.message = (tr("Das Display ist nicht verbunden und zeigt die Limits noch an."), true); return }
+        if slot > 0 { slots.remove(slot) } else { link.showAll() }
+    }
+    func setRotates(_ on: Bool) {
+        let wasActive = active
+        if wasActive { turnOff() }
+        rotates = on
+        if wasActive, !overwritesUnknown { turnOn() }
+    }
+    func moved(from: Int, to: Int) { if active, slot == from { slot = to } }
+
     private func schedule() {
         loop?.cancel()
         loop = Task {
@@ -102,13 +141,26 @@ final class ClaudeModel: ObservableObject {
     }
     /// Überträgt nur, wenn sich das Bild geändert hat.
     func show() {
-        guard active, let link, link.isConnected, let u = usage else { return }
-        let image = u.image(size: link.size)
+        guard active, !isSending, let link, link.isConnected, link.mayUpdate(slot: slot), let u = usage, !slots.isMoving else { return }
+        let image = u.image(size: link.size), n = slot, command = Command.png(image.png, slot: n)
         guard image != shown else { return }
-        shown = image
-        link.send("Claude-Limits", .png(image.png), fromMode: true)
+        isSending = true
+        Task {
+            defer { isSending = false }
+            do {
+                let id = try await link.deliver("Claude-Limits", command)
+                slots.stored(n, title: "Claude-Limits", frames: [Frame(image, delay: 1)], windows: command.windows, on: id)
+                guard active, slot == n else { return }
+                shown = image
+                if resumesRotation { resumesRotation = false; link.showAll() }
+            } catch { link.message = ("\(tr("Claude-Limits")): \(error.localizedDescription)", true) }
+        }
     }
-    func connectionChanged() { shown = nil; show() }
+    /// Auf einem Platz bleibt das Bild auch ohne Verbindung gespeichert und muss nicht neu übertragen werden.
+    func connectionChanged() {
+        if slot == 0 || slots[slot]?.title != "Claude-Limits" { shown = nil }
+        show()
+    }
 
     /// Die Anmeldung läuft im Terminal, weil Claude Code dabei Rückfragen stellen kann.
     func login() {
@@ -126,6 +178,8 @@ final class ClaudeModel: ObservableObject {
 struct ClaudePage: View {
     @EnvironmentObject var link: DisplayLink
     @EnvironmentObject var model: ClaudeModel
+    @ObservedObject private var slots = Models.shared.slots
+    @ViewState private var confirming = false
 
     var body: some View {
         ScrollView {
@@ -148,10 +202,20 @@ struct ClaudePage: View {
                 default: EmptyView()
                 }
                 Form {
-                    Toggle(isOn: Binding { model.active } set: { model.setActive($0) }) {
+                    Toggle(isOn: Binding { model.active } set: { on in
+                        if !on { model.turnOff() } else if model.overwritesUnknown { confirming = true } else { model.turnOn() }
+                    }) {
                         Text(tr("Auf dem Display anzeigen"))
-                        Text(tr("Aktualisiert sich von selbst und läuft nach einem Neustart weiter. Endet, sobald du etwas anderes sendest."))
-                    }.disabled(!link.isConnected && !model.active)
+                        Text(model.active && model.slot > 0 ? tr("Liegt auf Platz {0}, aktualisiert sich von selbst und läuft nach einem Neustart weiter.", model.slot) : tr("Aktualisiert sich von selbst und läuft nach einem Neustart weiter."))
+                    }.disabled(!link.isConnected && !model.active || slots.isMoving)
+                    Toggle(isOn: Binding { model.rotates } set: { on in
+                        let wasActive = model.active
+                        model.setRotates(on)
+                        if wasActive, !model.active, model.overwritesUnknown { confirming = true }
+                    }) {
+                        Text(tr("Im Wechsel mit den Speicherplätzen"))
+                        Text(tr("Belegt den nächsten freien Platz. Ausgeschaltet stehen die Limits allein auf dem Display, bis du etwas anderes sendest."))
+                    }.disabled(slots.isMoving || model.active && !link.isConnected)
                     Picker(tr("Aktualisieren"), selection: $model.minutes) {
                         ForEach([2, 5, 15, 30], id: \.self) { Text(tr("Alle {0} Minuten", $0)).tag($0) }
                     }
@@ -165,6 +229,11 @@ struct ClaudePage: View {
                     }
                 }.formStyle(.grouped).scrollDisabled(true).fixedSize(horizontal: false, vertical: true).padding(.horizontal, -20)
             }.padding(20)
+        }
+        .confirmationDialog(tr("Platz {0} überschreiben?", slots.nextFree ?? 0), isPresented: Binding { confirming } set: { confirming = $0 }) {
+            Button(tr("Überschreiben")) { model.turnOn() }
+        } message: {
+            Text(tr("Die App weiß nicht, ob dort etwas gespeichert ist, zum Beispiel vom iPhone."))
         }
         .task { if model.usage == nil { await model.refresh() } }
     }

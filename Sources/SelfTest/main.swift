@@ -27,6 +27,14 @@ let big = Data((0..<30000).map { UInt8($0 % 251) })
 let up = Command.gif(big, slot: 4)
 check("Upload-Fenster", up.windows.count == 3 && up.windows.allSatisfy { Int($0[0]) | Int($0[1]) << 8 == $0.count })
 check("Upload-Kopf", [UInt8](up.windows[1].prefix(15)) == le(12288 + 15, 2) + [3, 0, 2] + le(30000, 4) + le(crc32([UInt8](big)), 4) + [2, 4])
+check("Umzug auf anderen Platz", Command(content: up.windows, slot: 2)?.windows == Command.gif(big, slot: 2).windows && Command(content: [], slot: 2) == nil)
+func gaps(_ s: String) -> String {   // x = belegt, - = leer, ? = unbekannt
+    var o = s.map { $0 == "?" ? nil : $0 == "x" }
+    while let m = SlotGaps.nextMove(o) { o[m.to - 1] = true; o[m.from - 1] = false }
+    return String(o.map { $0 == nil ? "?" : $0! ? "x" : "-" })
+}
+check("Aufrücken", gaps("x-x-??????") == "xx--??????" && gaps("--x-x---xx") == "xxxx------" && gaps("xxx-------") == "xxx-------")
+check("Aufrücken lässt Unbekanntes stehen", gaps("x-?x") == "x-?x" && gaps("-x?-x") == "x-?-x" && gaps("???") == "???")
 check("Upload-Nutzdaten", up.windows.reduce(Data()) { $0 + $1.dropFirst(15) } == big)
 
 var photo = PixelBuffer(64, 64)
@@ -149,11 +157,12 @@ for l in languages {
             let big = presets.filter { GIF.encode($0.frames(DisplaySize(64, 16))).count > 12 * 1024 }.map(\.id)
             check("\(l) Presets passen in ein Datenfenster \(big)", big.isEmpty)
             let changed = zip(presets, german).filter { $0.frames(DisplaySize(64, 16)).map(\.image) != $1.map(\.image) }.count
-            check("\(l) \(changed) Presets mit übersetztem Text", changed == 16)
+            check("\(l) \(changed) Presets mit übersetztem Text", (16...17).contains(changed))
             Localization.display = [:]
         }
     }
 }
+check("Akzente der Pixelschrift", "áàâãéèêëíìîïóòôõúùûñç¡¿".allSatisfy(PixelFont.hasOwnGlyph))
 check("Sprachwahl", Localization.match(["de-AT", "en-US"], available: ["de", "en"]) == "de" && Localization.match(["fr-FR", "de"], available: ["de", "en"]) == "de"
     && Localization.match(["ja-JP"], available: ["de", "en"]) == "en" && Localization.match([], available: ["de", "en"]) == "en")
 

@@ -127,7 +127,15 @@
 "Claude hat gerade keine Limits geliefert. Die App versucht es weiter." = "Claude returned no limits just now. The app will keep trying.";
 "Erneut versuchen" = "Try again";
 "Auf dem Display anzeigen" = "Show on the display";
-"Aktualisiert sich von selbst und läuft nach einem Neustart weiter. Endet, sobald du etwas anderes sendest." = "Updates by itself and continues after a restart. Ends as soon as you send something else.";
+"Aktualisiert sich von selbst und läuft nach einem Neustart weiter." = "Updates by itself and continues after a restart.";
+"Liegt auf Platz {0}, aktualisiert sich von selbst und läuft nach einem Neustart weiter." = "Uses slot {0}, updates by itself and continues after a restart.";
+"Im Wechsel mit den Speicherplätzen" = "Alternate with the slots";
+"Belegt den nächsten freien Platz. Ausgeschaltet stehen die Limits allein auf dem Display, bis du etwas anderes sendest." = "Uses the next free slot. When off, the limits stay on the display alone until you send something else.";
+"Platz {0} überschreiben?" = "Overwrite slot {0}?";
+"Überschreiben" = "Overwrite";
+"Die App weiß nicht, ob dort etwas gespeichert ist, zum Beispiel vom iPhone." = "The app does not know whether something is stored there, for example from the iPhone.";
+"Alle 10 Speicherplätze sind belegt. Lösche zuerst einen." = "All 10 slots are in use. Delete one first.";
+"Das Display ist nicht verbunden und zeigt die Limits noch an." = "The display is not connected and still shows the limits.";
 "Aktualisieren" = "Refresh";
 "Alle {0} Minuten" = "Every {0} minutes";
 "5 Stunden" = "5 hours";
@@ -162,6 +170,17 @@
 "Anzeigen" = "Show";
 "Löschen" = "Delete";
 "Platz {0} löschen" = "Delete slot {0}";
+"Platz {0} rückt auf" = "Moving slot {0} up";
+"Alle im Wechsel zeigen" = "Show all in turn";
+"Alle Plätze im Wechsel" = "All slots in turn";
+"Das Display zeigt alle belegten Plätze nacheinander" = "The display shows all filled slots one after another";
+"Anzeige leeren" = "Clear the screen";
+"Lücken schließen" = "Close gaps";
+"Lücken geschlossen" = "Gaps closed";
+"Zwischen den Plätzen ist eine Lücke" = "There is a gap between the slots";
+"Die nachfolgenden Inhalte rücken auf." = "The contents after it move up.";
+"Nachfolgende Inhalte rücken auf, soweit die App sie kennt." = "Contents after it move up, as far as the app knows them.";
+"Aufrücken abgebrochen: {0}" = "Moving up was interrupted: {0}";
 "Platz {0} auf dem Display löschen?" = "Delete slot {0} on the display?";
 "Beim Senden wählst du unten links einen Platz. Der Inhalt bleibt dann im Display gespeichert, auch ohne Mac. Die Vorschau zeigt, was zuletzt von diesem Mac kam: Das Display lässt sich nicht auslesen, Änderungen vom iPhone erscheinen hier nicht." = "Choose a slot at the bottom left when sending. The content then stays stored in the display, even without the Mac. The preview shows what was last sent from this Mac: the display cannot be read, so changes made on the iPhone do not appear here.";
 

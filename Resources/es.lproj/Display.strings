@@ -1,0 +1,30 @@
+/* Texte der Presets auf dem Display. | trennt die beiden Zeilen, {n} und {y} stehen für Tage und Jahr.
+   Kurz halten: Ein Zeichen braucht etwa 6 der 64 Pixel. ./test.sh meldet zu lange Texte. */
+"Prosit|Neujahr!" = "¡Feliz|Año Nuevo!";
+"Prost!" = "¡Salud!";
+"Viel|Glück" = "Buena|suerte";
+"Prosit|{y}!" = "¡Feliz|{y}!";
+"{y} in|1 Tag" = "{y} en|1 día";
+"{y} in|{n} Tagen" = "{y} en|{n} días";
+"Hab dich|lieb" = "Te|amo";
+"Fasching!" = "¡Carnaval!";
+"Frohe|Ostern" = "Felices|Pascuas";
+"Happy|Halloween" = "Feliz|Halloween";
+"Alles|Gute!" = "¡Feliz|cumple!";
+"Danke!" = "Gracias";
+"Willkommen" = "Bienvenida";
+"Kaffee|Pause" = "Pausa|café";
+"Gleich|zurück" = "Vuelvo|ya";
+"Bitte|Ruhe" = "Guarda|silencio";
+"Feier|abend" = "Fin de|jornada";
+"Frohe|Weihnachten" = "Feliz|Navidad";
+"Heute ist|Weihnacht" = "Hoy es|Navidad";
+"Noch 1|Tag" = "Falta|1 día";
+"Noch {n}|Tage" = "Faltan|{n} días";
+
+/* Eigene Countdowns. Bei zwei Fassungen ist die zweite die kurze, falls der Platz nicht reicht. */
+"heute!" = "¡hoy!";
+"morgen" = "mañana";
+"gestern" = "ayer";
+"in {n} Tagen|{n} Tage" = "en {n} días|{n} días";
+"vor {n} Tagen|+{n} Tage" = "hace {n} días|+{n} días";

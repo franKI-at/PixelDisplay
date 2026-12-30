@@ -1,0 +1,30 @@
+/* Texte der Presets auf dem Display. | trennt die beiden Zeilen, {n} und {y} stehen für Tage und Jahr.
+   Kurz halten: Ein Zeichen braucht etwa 6 der 64 Pixel. ./test.sh meldet zu lange Texte. */
+"Prosit|Neujahr!" = "Buon|anno!";
+"Prost!" = "Salute!";
+"Viel|Glück" = "Buona|fortuna";
+"Prosit|{y}!" = "Buon|{y}!";
+"{y} in|1 Tag" = "{y} tra|1 giorno";
+"{y} in|{n} Tagen" = "{y} tra|{n} giorni";
+"Hab dich|lieb" = "Ti voglio|bene";
+"Fasching!" = "Carnevale!";
+"Frohe|Ostern" = "Buona|Pasqua";
+"Happy|Halloween" = "Buon|Halloween";
+"Alles|Gute!" = "Tanti|auguri!";
+"Danke!" = "Grazie!";
+"Willkommen" = "Benvenuti";
+"Kaffee|Pause" = "Pausa|caffè";
+"Gleich|zurück" = "Torno|subito";
+"Bitte|Ruhe" = "Silenzio|prego";
+"Feier|abend" = "Fine|lavoro";
+"Frohe|Weihnachten" = "Buon|Natale";
+"Heute ist|Weihnacht" = "Oggi è|Natale";
+"Noch 1|Tag" = "Manca|1 giorno";
+"Noch {n}|Tage" = "Mancano|{n} gg";
+
+/* Eigene Countdowns. Bei zwei Fassungen ist die zweite die kurze, falls der Platz nicht reicht. */
+"heute!" = "oggi!";
+"morgen" = "domani";
+"gestern" = "ieri";
+"in {n} Tagen|{n} Tage" = "tra {n} giorni|{n} giorni";
+"vor {n} Tagen|+{n} Tage" = "{n} giorni fa|+{n} giorni";

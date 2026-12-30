@@ -118,7 +118,7 @@ struct PresetsPage: View {
     private func send(_ p: Preset) {
         guard link.isConnected else { link.message = (tr("Verbinde zuerst oben rechts ein Display."), true); return }
         if p.daily {
-            link.onOtherContent?()
+            link.occupy(slot, screen: slot > 0 ? nil : 0)
             countdown.start(p, slot: slot)
             return
         }

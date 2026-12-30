@@ -16,9 +16,14 @@ No display is needed for the tests. If you could try your change on a real displ
 Only 64 × 16 has been tested on real hardware. Reports about other sizes help a lot, also when everything works. In the app,
 **Settings › Device** shows the detected size, the device type and the firmware.
 
+## Correcting a translation
+
+The Spanish, French, Italian and Portuguese texts have not been checked by native speakers yet. Corrections are very welcome: edit the
+right-hand side in `Resources/<language>.lproj`, or simply open an issue.
+
 ## Adding a language
 
-1. Copy `Resources/en.lproj` to a folder named after the language code, for example `Resources/fr.lproj`.
+1. Copy `Resources/en.lproj` to a folder named after the language code, for example `Resources/nl.lproj`.
 2. Translate the right-hand side of each entry. Keep placeholders such as `{0}` and the `|` that separates two lines.
 3. Keep the texts in `Display.strings` short: a character takes about 6 of the 64 pixels.
 4. Run `bash test.sh`. It reports missing entries, wrong placeholders and texts wider than the display.

@@ -4,10 +4,15 @@ import SwiftUI
 @MainActor
 final class SlotStore: ObservableObject {
     /// Ohne Bilddaten gilt der Platz als gelöscht.
-    struct Entry: Codable { var title: String; var date: Date; var gif: Data? }
+    struct Entry: Codable {
+        var title: String; var date: Date; var gif: Data?
+        /// Die gesendeten Daten, damit der Inhalt unverändert umziehen kann. Fehlt bei Einträgen aus älteren Versionen.
+        var windows: [Data]?
+    }
 
     @Published private(set) var entries: [String: [Int: Entry]] = [:]
     @Published private(set) var previews: [Int: [Frame]] = [:]
+    @Published private(set) var isMoving = false
     /// Bleibt nach dem Trennen erhalten, damit die Vorschau auch ohne Verbindung sichtbar ist.
     private(set) var display = UserDefaults.standard.string(forKey: "slotsDisplay") ?? ""
     private let file: URL
@@ -25,12 +30,57 @@ final class SlotStore: ObservableObject {
         UserDefaults.standard.set(id, forKey: "slotsDisplay")
         decode(); objectWillChange.send()
     }
-    func stored(_ n: Int, title: String, frames: [Frame], on id: String) {
+    func stored(_ n: Int, title: String, frames: [Frame], windows: [Data], on id: String) {
         guard n > 0 else { return }
-        set([n: Entry(title: title, date: Date(), gif: GIF.encode(frames))], on: id)
+        set([n: Entry(title: title, date: Date(), gif: GIF.encode(frames), windows: windows)], on: id)
     }
     func deleted(_ slots: some Sequence<Int>, on id: String) {
         set(Dictionary(uniqueKeysWithValues: slots.map { ($0, Entry(title: "Leer", date: Date())) }), on: id)
+    }
+
+    var nextMove: (from: Int, to: Int)? { SlotGaps.nextMove((1..<11).map { n in self[n].map { $0.gif != nil } }) }
+
+    var hasContent: Bool { (1..<11).contains { self[$0]?.gif != nil } }
+    /// Ein sicher leerer Platz. Platz 11 bietet keine App zum Speichern an.
+    var emptySlot: Int { (1..<11).first { self[$0].map { $0.gif == nil } ?? false } ?? 11 }
+    /// Der nächste freie Platz ohne Lücke davor, oder nil, wenn alle belegt sind.
+    var nextFree: Int? { (1..<11).first { self[$0]?.gif == nil } }
+
+    /// Löscht einen Platz und lässt die folgenden aufrücken.
+    func remove(_ n: Int) {
+        let link = Models.shared.link
+        // Endet nur, was auf diesem Platz läuft, ein nur angezeigter Inhalt bleibt.
+        if Models.shared.countdown.runs(onSlot: n) { Models.shared.countdown.stop() }
+        if Models.shared.claude.active, Models.shared.claude.slot == n { Models.shared.claude.setActive(false) }
+        link.send(tr("Platz {0} löschen", n), .deleteSlot(n), fromMode: true) { [self] in
+            deleted([n], on: $0)
+            if nextMove != nil { closeGaps() }
+            else if link.onScreen != 0 { link.showAll() }
+        }
+    }
+    /// Lässt Inhalte in davorliegende Lücken aufrücken. Der alte Platz wird erst gelöscht, wenn der neue bestätigt ist.
+    func closeGaps() {
+        guard !isMoving, nextMove != nil else { return }
+        let link = Models.shared.link, countdown = Models.shared.countdown, claude = Models.shared.claude
+        let id = display
+        isMoving = true
+        Task {
+            do {
+                while display == id, let m = nextMove, let e = self[m.from], let gif = e.gif {
+                    let title = tr("Platz {0} rückt auf", m.from)
+                    let command = Command(content: e.windows ?? [], slot: m.to) ?? .gif(gif, slot: m.to)
+                    set([m.to: e], on: try await link.deliver(title, command))
+                    countdown.moved(from: m.from, to: m.to); claude.moved(from: m.from, to: m.to)
+                    deleted([m.from], on: try await link.deliver(title, .deleteSlot(m.from)))
+                }
+                link.message = (tr("Lücken geschlossen"), false)
+            } catch { link.message = (tr("Aufrücken abgebrochen: {0}", error.localizedDescription), true) }
+            isMoving = false
+            // Das Umziehen verdrängt einen nur angezeigten Inhalt.
+            if countdown.preset != nil, countdown.slot == 0 { countdown.redraw() }
+            else if claude.active, claude.slot == 0 { claude.connectionChanged() }
+            else { link.showAll() }
+        }
     }
 
     private func set(_ new: [Int: Entry], on id: String) {
@@ -58,7 +108,7 @@ struct SlotsPage: View {
             Section {
                 ForEach(1..<11) { n in
                     HStack(spacing: 14) {
-                        Text(tr("Platz {0}", n)).monospacedDigit().frame(width: 60, alignment: .leading)
+                        Text(tr("Platz {0}", n)).monospacedDigit().fixedSize().frame(minWidth: 60, alignment: .leading)
                         if let f = store.previews[n], !f.isEmpty {
                             PresetPreview(frames: f).frame(width: 230)
                         } else {
@@ -72,8 +122,21 @@ struct SlotsPage: View {
                             }
                         }
                         Spacer(minLength: 0)
-                        Button(tr("Anzeigen")) { link.send(tr("Platz {0}", n), .showSlot(n), fromMode: Models.shared.countdown.runs(onSlot: n)) }.disabled(!link.isConnected)
-                        Button(tr("Löschen"), role: .destructive) { deleting = n }.disabled(!link.isConnected)
+                        Button(tr("Anzeigen")) { link.occupy(0, screen: n); link.send(tr("Platz {0}", n), .showSlot(n), fromMode: true) }.disabled(!link.isConnected || store.isMoving)
+                        Button(tr("Löschen"), role: .destructive) { deleting = n }.disabled(!link.isConnected || store.isMoving)
+                    }
+                }
+                LabeledContent {
+                    Button(tr("Alle im Wechsel zeigen")) { link.showAll() }.disabled(!link.isConnected || store.isMoving || !store.hasContent)
+                } label: {
+                    Text(tr("Das Display zeigt alle belegten Plätze nacheinander"))
+                }
+                if store.nextMove != nil {
+                    LabeledContent {
+                        Button(tr("Lücken schließen")) { store.closeGaps() }.disabled(!link.isConnected || store.isMoving)
+                    } label: {
+                        Text(tr("Zwischen den Plätzen ist eine Lücke"))
+                        Text(tr("Die nachfolgenden Inhalte rücken auf."))
                     }
                 }
             } footer: {
@@ -85,9 +148,10 @@ struct SlotsPage: View {
         .confirmationDialog(tr("Platz {0} auf dem Display löschen?", deleting ?? 0), isPresented: Binding { deleting != nil } set: { if !$0 { deleting = nil } },
                             presenting: deleting) { n in
             Button(tr("Löschen"), role: .destructive) {
-                // Nur das Löschen des eigenen Platzes beendet einen Countdown.
-                link.send(tr("Platz {0} löschen", n), .deleteSlot(n), fromMode: !Models.shared.countdown.runs(onSlot: n)) { store.deleted([n], on: $0) }
+                store.remove(n)
             }
+        } message: { _ in
+            Text(tr("Nachfolgende Inhalte rücken auf, soweit die App sie kennt."))
         }
     }
 }

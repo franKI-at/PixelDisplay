@@ -5,7 +5,7 @@
 Mac-App für Bluetooth-LED-Displays, die sonst mit der Handy-App „iPixel Color“ gesteuert werden.
 Ohne Konto, ohne Cloud, ohne Tracking: Die App spricht direkt mit deinem Display.
 
-![Animierte Beispiele der mitgelieferten Presets](docs/de/presets.gif)
+![Das Display zeigt im Wechsel einen Countdown, Pinguine, Halloween und die Claude-Limits](docs/display.gif)
 
 ## Funktionen
 
@@ -16,13 +16,17 @@ Ohne Konto, ohne Cloud, ohne Tracking: Die App spricht direkt mit deinem Display
 - **Eigene Countdowns** für Geburtstage, Urlaub und mehr, täglich aktualisiert
 - **Uhr, Stoppuhr und Spielstand**, Helligkeit und Ausrichtung
 - **Speicherplätze 1 bis 10** mit Vorschau des Gespeicherten
-- **Claude-Limits**: zeigt deinen Verbrauch für 5 Stunden und Woche (optional)
+- **Claude-Limits**: zeigt deinen Verbrauch für 5 Stunden und Woche, im Wechsel mit den anderen Plätzen (optional)
 - Läuft in der Menüleiste weiter und startet auf Wunsch bei der Anmeldung
-- **Deutsch und Englisch**, nach macOS oder von Hand gewählt
+- **Sechs Sprachen**: Deutsch, Englisch, Spanisch, Französisch, Italienisch und Portugiesisch, nach macOS oder von Hand gewählt
+
+Einige der mitgelieferten Presets:
+
+![Animierte Beispiele der mitgelieferten Presets](docs/de/presets.gif)
 
 | Presets | Text |
 |---|---|
-| ![Seite Presets mit eigenen Countdowns](docs/de/app-presets.png) | ![Seite Text mit Vorschau](docs/de/app-text.png) |
+| ![Seite Presets mit eigenen Countdowns](docs/de/app-presets.png) | ![Seite Text mit Vorschau](docs/de/app-text.gif) |
 
 ## Voraussetzungen
 
@@ -54,8 +58,11 @@ Das ist einmal je Version nötig. Nach einer Aktualisierung fragt macOS eventuel
 
 - **Menüleiste:** Das Schließen des Fensters beendet die App nicht. Ein Klick auf das Symbol in der Menüleiste öffnet das Fenster,
   ein Rechtsklick das Menü mit „Pixel Display beenden“. Fehlt das Symbol, blendet es vielleicht ein Menüleisten-Manager aus.
-- **Countdowns** sendet die App nach Mitternacht neu, solange nichts anderes gesendet wurde. Dafür muss sie laufen. War der Mac
-  im Ruhezustand oder das Display getrennt, holt sie es nach.
+- **Countdowns** sendet die App nach Mitternacht neu. Auf einem Speicherplatz läuft einer auch weiter, wenn du etwas auf andere
+  Plätze sendest. Mit „Nur anzeigen“ endet er mit dem nächsten Inhalt. Die App muss dafür laufen. War der Mac im Ruhezustand
+  oder das Display getrennt, holt sie es nach.
+- **Wechsel:** Das Display zeigt alle belegten Plätze nacheinander. An einer Lücke bricht es ab, deshalb rücken nach dem Löschen
+  die folgenden Inhalte auf.
 - **Speicherplätze:** Das Display lässt sich nicht auslesen. Die App merkt sich, was sie selbst gesendet hat, Änderungen vom
   Handy fehlen also.
 - **Claude-Limits** brauchen Claude Code und eine einmalige Anmeldung. Die App ruft `claude -p "/usage"` auf und liest nie deine

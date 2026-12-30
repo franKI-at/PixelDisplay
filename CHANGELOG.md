@@ -2,6 +2,23 @@
 
 Versions count up in steps of 0.001 until the 1.0 release.
 
+## 0.806 – 2026-12-30
+
+- New languages: Spanish, French, Italian and Portuguese (Brazil), for the app and for the texts on the display
+- Pixel font: accents and other special characters of these languages
+
+## 0.805 – 2026-12-30
+
+- Claude limits use their own slot and alternate with the other slots; showing them alone is still possible
+- Turning Claude limits off now removes them from the display
+- A countdown or the Claude limits in a slot keep updating when you send something to another slot
+- Slots: button to show all filled slots in turn
+
+## 0.804 – 2026-12-30
+
+- Slots: after deleting one, the contents after it move up so that no gap remains
+- Slots: existing gaps can be closed with one click
+
 ## 0.803 – 2026-12-30
 
 First version prepared for publication.

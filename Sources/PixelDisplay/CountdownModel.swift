@@ -14,7 +14,7 @@ final class CountdownModel: ObservableObject {
     var now: () -> Date = { Date() }
 
     private let store: UserDefaults
-    private var slot = 0
+    private(set) var slot = 0
     /// Der Tag, den das Display zuletzt bestätigt hat.
     private var shownDay: String?
     private var lastTry = Date.distantPast
@@ -45,6 +45,11 @@ final class CountdownModel: ObservableObject {
     }
     /// Liegt der laufende Countdown auf diesem Speicherplatz?
     func runs(onSlot n: Int) -> Bool { preset != nil && slot == n }
+    /// Der Inhalt ist auf einen anderen Speicherplatz umgezogen.
+    func moved(from: Int, to: Int) {
+        guard runs(onSlot: from) else { return }
+        slot = to; store.set(to, forKey: "countdownSlot")
+    }
     /// Nach dem Bearbeiten oder Löschen eines eigenen Countdowns.
     func changed(_ id: String, _ p: Preset?) {
         guard preset?.id == id else { return }

@@ -1,0 +1,346 @@
+/* Links der deutsche Text aus dem Code (nicht ändern), rechts die Übersetzung. {0}, {1} stehen für Werte. */
+
+/* Seiten */
+"Text" = "Texto";
+"Bild & GIF" = "Imagen y GIF";
+"Zeichnen" = "Dibujar";
+"Presets" = "Diseños";
+"Claude-Limits" = "Límites de Claude";
+"Uhr & Extras" = "Reloj y extras";
+"Speicherplätze" = "Memorias";
+"Einstellungen" = "Ajustes";
+
+/* Verbindung */
+"Pixel Display beenden" = "Salir de Pixel Display";
+"Zeichnung: Widerrufen" = "Dibujo: Deshacer";
+"Verbinde mit {0} …" = "Conectando con {0} …";
+"Display verbinden" = "Conectar pantalla";
+"Trennen" = "Desconectar";
+"Abbrechen" = "Cancelar";
+"Displays in der Nähe" = "Pantallas cercanas";
+"Noch nichts gefunden. Das Display lässt nur eine Verbindung zu. Schließe deshalb die App auf dem iPhone." = "Todavía no se ha encontrado nada. La pantalla solo admite una conexión: cierra la app del iPhone.";
+"Alle Bluetooth-Geräte zeigen" = "Mostrar todos los dispositivos Bluetooth";
+"Bluetooth wird gestartet … Falls macOS nach der Bluetooth-Erlaubnis fragt, bitte zustimmen." = "Iniciando Bluetooth … Si macOS pide permiso para usar Bluetooth, acéptalo.";
+"Bluetooth ist nicht erlaubt (Systemeinstellungen › Datenschutz & Sicherheit › Bluetooth)" = "El acceso a Bluetooth no está permitido (Ajustes del Sistema › Privacidad y seguridad › Bluetooth)";
+"Bluetooth ist ausgeschaltet" = "Bluetooth está desactivado";
+"Dieser Mac unterstützt kein Bluetooth LE" = "Este Mac no es compatible con Bluetooth LE";
+"Keine Verbindung. Ist das Display eingeschaltet und die iPhone-App geschlossen?" = "Sin conexión. ¿Está encendida la pantalla y cerrada la app del iPhone?";
+"Verbindung getrennt" = "Conexión interrumpida";
+"Kein Display verbunden" = "Ninguna pantalla conectada";
+"{0}: erledigt" = "{0}: listo";
+"Das Display antwortet nicht. Falls das so bleibt, kurz vom Strom trennen und neu verbinden." = "La pantalla no responde. Si sigue así, desenchúfala un momento y vuelve a conectarla.";
+"Zeitüberschreitung beim Senden" = "Se agotó el tiempo de envío";
+"Displaygröße nicht erkannt. Bitte unter „Einstellungen“ auswählen." = "Tamaño de pantalla no reconocido. Elígelo en Ajustes.";
+"Verbindung fehlgeschlagen: {0}" = "Error de conexión: {0}";
+"Verbindung zum Display getrennt" = "Se perdió la conexión con la pantalla";
+"Dieses Gerät ist kein iPixel-Display" = "Este dispositivo no es una pantalla iPixel";
+"Rückkanal: {0}" = "Canal de retorno: {0}";
+"unbekannt" = "desconocido";
+"Verbinde zuerst oben rechts ein Display." = "Primero conecta una pantalla arriba a la derecha.";
+
+/* Senden */
+"Vorschau des Displays" = "Vista previa de la pantalla";
+"Speichern auf" = "Guardar en";
+"Nur anzeigen" = "Solo mostrar";
+"Platz {0}" = "Memoria {0}";
+"Senden" = "Enviar";
+
+/* Text */
+"Hallo Welt!" = "¡Hola, mundo!";
+"Text eingeben" = "Escribe un texto";
+"Der Text ist zu lang für das Display. Bitte kürzen." = "El texto es demasiado largo para la pantalla. Acórtalo.";
+"Der Text ist breiter als das Display. Wähle eine Laufschrift, damit er ganz zu sehen ist." = "El texto es más ancho que la pantalla. Elige un texto en movimiento para que se vea entero.";
+"Schrift" = "Fuente";
+"Schriftart" = "Tipo de letra";
+"Pixel groß" = "Píxel grande";
+"Pixel klein" = "Píxel pequeño";
+"Fett" = "Negrita";
+"Größe" = "Tamaño";
+"Höhe verschieben: {0}" = "Desplazamiento vertical: {0}";
+"Strichstärke" = "Grosor del trazo";
+"Darstellung" = "Aspecto";
+"Textfarbe" = "Color del texto";
+"Hintergrundfarbe" = "Color de fondo";
+"Hintergrund" = "Fondo";
+"Animation" = "Animación";
+"Keine" = "Ninguna";
+"Laufschrift nach links" = "Desplazar a la izquierda";
+"Laufschrift nach rechts" = "Desplazar a la derecha";
+"Nach oben" = "Hacia arriba";
+"Nach unten" = "Hacia abajo";
+"Blinken" = "Parpadear";
+"Pulsieren" = "Pulsar";
+"Schneeflocken" = "Copos de nieve";
+"Laser" = "Láser";
+"Tempo" = "Velocidad";
+"Regenbogen-Effekt" = "Efecto arcoíris";
+"Aus" = "No";
+"Effekt {0}" = "Efecto {0}";
+"Als Grafik senden" = "Enviar como imagen";
+"Falls dein Display Text oder Emoji falsch anzeigt. Überträgt langsamer." = "Úsalo si tu pantalla muestra mal el texto o los emojis. Se transfiere más despacio.";
+"Text „{0}“" = "Texto “{0}”";
+
+/* Bild */
+"„{0}“ ist kein lesbares Bild." = "“{0}” no es una imagen legible.";
+"Lange Animation: Es werden nur die ersten {0} Bilder verwendet." = "Animación larga: solo se usan los primeros {0} fotogramas.";
+"Bild oder GIF hierher ziehen" = "Arrastra aquí una imagen o un GIF";
+"PNG, JPEG, HEIC, WebP oder animiertes GIF" = "PNG, JPEG, HEIC, WebP o GIF animado";
+"Datei wählen …" = "Elegir archivo …";
+"{0} Bilder" = "{0} fotogramas";
+"Andere Datei …" = "Otro archivo …";
+"Im Editor bearbeiten" = "Editar en Dibujar";
+"Einpassen" = "Ajuste";
+"Füllen (Ränder abschneiden)" = "Rellenar (recortar bordes)";
+"Ganz zeigen (schwarze Ränder)" = "Mostrar todo (bordes negros)";
+"Verzerren" = "Estirar";
+"Weich skalieren" = "Escalado suave";
+"Für Pixel-Art ausschalten" = "Desactívalo para pixel art";
+"Bild" = "Imagen";
+
+/* Zeichnen */
+"Stift" = "Lápiz";
+"Radierer" = "Borrador";
+"Füllen" = "Rellenar";
+"Pipette" = "Cuentagotas";
+"Werkzeug" = "Herramienta";
+"Stift: {0} px" = "Lápiz: {0} px";
+"Widerrufen" = "Deshacer";
+"Leeren" = "Vaciar";
+"Als PNG sichern" = "Guardar como PNG";
+"Farbe" = "Color";
+"Farbe {0}, {1}, {2}" = "Color {0}, {1}, {2}";
+"Live zeichnen" = "Dibujar en directo";
+"Live-Zeichnen" = "Dibujo en directo";
+"Jeder Strich erscheint sofort auf dem Display" = "Cada trazo aparece al instante en la pantalla";
+"Zeichenfläche" = "Lienzo";
+"Zeichnung" = "Dibujo";
+"Pixelbild" = "Imagen de píxeles";
+
+/* Claude */
+"Claude anmelden" = "Iniciar sesión en Claude";
+"Fertig. Du kannst dieses Fenster schließen." = "Listo. Puedes cerrar esta ventana.";
+"Einmalig bei Claude anmelden, damit die App deine Limits abfragen kann. Es öffnet sich ein Terminalfenster und danach dein Browser." = "Inicia sesión en Claude una sola vez para que la app pueda consultar tus límites. Se abre una ventana de Terminal y después tu navegador.";
+"Anmelden …" = "Iniciar sesión …";
+"Ich bin angemeldet" = "Ya he iniciado sesión";
+"Claude Code wurde auf diesem Mac nicht gefunden. Installiere die Claude-App oder Claude Code." = "No se ha encontrado Claude Code en este Mac. Instala la app de Claude o Claude Code.";
+"Erneut suchen" = "Buscar de nuevo";
+"Claude hat gerade keine Limits geliefert. Die App versucht es weiter." = "Claude no ha devuelto ningún límite. La app lo seguirá intentando.";
+"Erneut versuchen" = "Intentar de nuevo";
+"Auf dem Display anzeigen" = "Mostrar en la pantalla";
+"Aktualisiert sich von selbst und läuft nach einem Neustart weiter." = "Se actualiza solo y continúa tras un reinicio.";
+"Liegt auf Platz {0}, aktualisiert sich von selbst und läuft nach einem Neustart weiter." = "Usa la memoria {0}, se actualiza solo y continúa tras un reinicio.";
+"Im Wechsel mit den Speicherplätzen" = "Alternar con las memorias";
+"Belegt den nächsten freien Platz. Ausgeschaltet stehen die Limits allein auf dem Display, bis du etwas anderes sendest." = "Usa la siguiente memoria libre. Si está desactivado, los límites se muestran solos hasta que envíes otra cosa.";
+"Platz {0} überschreiben?" = "¿Sobrescribir la memoria {0}?";
+"Überschreiben" = "Sobrescribir";
+"Die App weiß nicht, ob dort etwas gespeichert ist, zum Beispiel vom iPhone." = "La app no sabe si hay algo guardado ahí, por ejemplo desde el iPhone.";
+"Alle 10 Speicherplätze sind belegt. Lösche zuerst einen." = "Las 10 memorias están ocupadas. Elimina una primero.";
+"Das Display ist nicht verbunden und zeigt die Limits noch an." = "La pantalla no está conectada y sigue mostrando los límites.";
+"Aktualisieren" = "Actualizar";
+"Alle {0} Minuten" = "Cada {0} minutos";
+"5 Stunden" = "5 horas";
+"Woche" = "Semana";
+"Stand" = "Actualizado";
+"noch keine Daten" = "aún no hay datos";
+"Jetzt abfragen" = "Consultar ahora";
+"{0} % verbraucht" = "{0} % usado";
+"Beginnt neu: {0}" = "Se reinicia: {0}";
+
+/* Uhr und Extras */
+"Uhr" = "Reloj";
+"Stil" = "Estilo";
+"Stil {0}" = "Estilo {0}";
+"Datum anzeigen" = "Mostrar fecha";
+"24-Stunden-Format" = "Formato de 24 horas";
+"Uhr anzeigen" = "Mostrar reloj";
+"Nur Uhrzeit stellen" = "Solo ajustar la hora";
+"Uhrzeit stellen" = "Ajustar la hora";
+"Stoppuhr" = "Cronómetro";
+"Start" = "Iniciar";
+"Pause" = "Pausa";
+"Stopp" = "Parar";
+"Spielstand" = "Marcador";
+"Team {0}: {1}" = "Equipo {0}: {1}";
+"Spielstand anzeigen" = "Mostrar marcador";
+"Zurücksetzen" = "Restablecer";
+
+/* Speicherplätze */
+"Unbekannt" = "Desconocida";
+"Leer" = "Vacía";
+"Anzeigen" = "Mostrar";
+"Löschen" = "Eliminar";
+"Platz {0} löschen" = "Eliminar memoria {0}";
+"Platz {0} rückt auf" = "La memoria {0} avanza";
+"Alle im Wechsel zeigen" = "Mostrar todas por turnos";
+"Alle Plätze im Wechsel" = "Todas las memorias por turnos";
+"Das Display zeigt alle belegten Plätze nacheinander" = "La pantalla muestra una tras otra todas las memorias ocupadas";
+"Anzeige leeren" = "Borrar la pantalla";
+"Lücken schließen" = "Cerrar huecos";
+"Lücken geschlossen" = "Huecos cerrados";
+"Zwischen den Plätzen ist eine Lücke" = "Hay un hueco entre las memorias";
+"Die nachfolgenden Inhalte rücken auf." = "Los contenidos siguientes avanzan.";
+"Nachfolgende Inhalte rücken auf, soweit die App sie kennt." = "Los contenidos siguientes avanzan, si la app los conoce.";
+"Aufrücken abgebrochen: {0}" = "No se pudo terminar de avanzar: {0}";
+"Platz {0} auf dem Display löschen?" = "¿Eliminar la memoria {0} de la pantalla?";
+"Beim Senden wählst du unten links einen Platz. Der Inhalt bleibt dann im Display gespeichert, auch ohne Mac. Die Vorschau zeigt, was zuletzt von diesem Mac kam: Das Display lässt sich nicht auslesen, Änderungen vom iPhone erscheinen hier nicht." = "Al enviar, elige una memoria abajo a la izquierda. El contenido queda guardado en la pantalla, también sin el Mac. La vista previa muestra lo último enviado desde este Mac: la pantalla no se puede leer, así que los cambios hechos en el iPhone no aparecen aquí.";
+
+/* Einstellungen */
+"Sprache" = "Idioma";
+"App" = "App";
+"Texte der Presets" = "Textos de los diseños";
+"Automatisch (wie macOS)" = "Automático (como macOS)";
+"Wie die App" = "Como la app";
+"Menüs und Dialoge, die von macOS stammen, wechseln erst nach einem Neustart der App." = "Los menús y diálogos de macOS cambian después de reiniciar la app.";
+"Display" = "Pantalla";
+"Anzeige" = "Imagen en pantalla";
+"Einschalten" = "Encender";
+"Ausschalten" = "Apagar";
+"Helligkeit" = "Brillo";
+"Ausrichtung" = "Orientación";
+"Position {0}" = "Posición {0}";
+"Displaygröße" = "Tamaño de la pantalla";
+"Automatisch erkennen" = "Detectar automáticamente";
+"Erkannt" = "Detectado";
+"Gerätetyp" = "Tipo de dispositivo";
+"Firmware" = "Firmware";
+"Gerät" = "Dispositivo";
+"Ohne verbundenes Display nutzt die Vorschau 64 × 16." = "Sin una pantalla conectada, la vista previa usa 64 × 16.";
+"Display-Speicher löschen …" = "Borrar la memoria de la pantalla …";
+"Gesamten Display-Speicher löschen?" = "¿Borrar toda la memoria de la pantalla?";
+"Alles löschen" = "Borrar todo";
+"Speicher löschen" = "Borrar memoria";
+"Alle gespeicherten Inhalte und Einstellungen im Display gehen verloren. Das lässt sich nicht rückgängig machen." = "Se perderán todos los contenidos y ajustes guardados en la pantalla. No se puede deshacer.";
+"Autostart" = "Inicio automático";
+"Beim Anmelden automatisch starten" = "Abrir automáticamente al iniciar sesión";
+"Ziehe die App zuerst in den Ordner „Programme“ und öffne sie dort. Sonst findet macOS sie später eventuell nicht mehr." = "Primero mueve la app a la carpeta Aplicaciones y ábrela allí. Si no, es posible que macOS no la encuentre más adelante.";
+"macOS wartet noch auf deine Erlaubnis." = "macOS aún espera tu permiso.";
+"Systemeinstellungen öffnen" = "Abrir Ajustes del Sistema";
+
+/* Rechtliches */
+"Info und Rechtliches" = "Información y avisos legales";
+"Version" = "Versión";
+"Urheber" = "Autoría";
+"GitHub" = "GitHub";
+"Lizenzen" = "Licencias";
+"Lizenztexte anzeigen" = "Mostrar textos de licencia";
+"Pixel Display steht unter der MIT-Lizenz und wird ohne Gewähr bereitgestellt. Enthalten sind Teile von pypixelcolor (MIT, © 2025 Lucas Balmès) und Adafruit GFX (BSD, © 2012 Adafruit Industries)." = "Pixel Display se publica con la licencia MIT y se ofrece sin garantía. Contiene partes de pypixelcolor (MIT, © 2025 Lucas Balmès) y Adafruit GFX (BSD, © 2012 Adafruit Industries).";
+"Unabhängiges Projekt" = "Proyecto independiente";
+"Pixel Display ist weder mit dem Hersteller der Displays oder von „iPixel Color“ noch mit Anthropic verbunden. Genannte Namen und Marken gehören ihren Inhabern und dienen nur der Beschreibung." = "Pixel Display no está vinculado al fabricante de las pantallas ni al de “iPixel Color”, ni tampoco a Anthropic. Los nombres y marcas pertenecen a sus titulares y solo se usan como descripción.";
+"Datenschutz" = "Privacidad";
+"Die App sammelt keine Daten. Inhalte gehen per Bluetooth direkt an das Display, Einstellungen und Vorschauen bleiben auf diesem Mac. Nur die Claude-Limits brauchen das Internet: Dafür startet die App Claude Code, das sie bei Anthropic abfragt." = "La app no recopila datos. Los contenidos van directamente a la pantalla por Bluetooth; los ajustes y las vistas previas se quedan en este Mac. Solo los límites de Claude necesitan internet: para ello, la app ejecuta Claude Code, que los consulta a Anthropic.";
+"Fertig" = "Listo";
+
+/* Menüleiste */
+"Verbunden: {0}" = "Conectado: {0}";
+"Claude: 5 Std. {0} · Woche {1}" = "Claude: 5 h {0} · semana {1}";
+"Pixel Display öffnen" = "Abrir Pixel Display";
+"Claude-Limits auf dem Display" = "Límites de Claude en la pantalla";
+
+/* Presets, Seite */
+"Passt gerade" = "De temporada";
+"Läuft, täglich neu" = "En marcha, cambia a diario";
+"Täglich neu" = "Cambia a diario";
+"An das Display senden" = "Enviar a la pantalla";
+"Klick auf ein Motiv sendet es an das Display." = "Haz clic en un diseño para enviarlo a la pantalla.";
+"{0}, {1} Motive" = "{0}, {1} diseños";
+"aufgeklappt" = "desplegado";
+"zugeklappt" = "plegado";
+
+/* Eigene Countdowns */
+"Eigene Countdowns" = "Mis cuentas atrás";
+"Neuer Countdown" = "Nueva cuenta atrás";
+"Geburtstag, Urlaub, Hochzeit …" = "Cumpleaños, vacaciones, boda …";
+"Bearbeiten" = "Editar";
+"Sichern" = "Guardar";
+"Name" = "Nombre";
+"z. B. Geburtstag Mama" = "p. ej. Cumple de mamá";
+"Datum" = "Fecha";
+"Jedes Jahr wiederholen" = "Repetir cada año";
+"Für Geburtstage und Jahrestage" = "Para cumpleaños y aniversarios";
+"Symbol" = "Icono";
+"Torte" = "Tarta";
+"Geschenk" = "Regalo";
+"Herz" = "Corazón";
+"Stern" = "Estrella";
+"Palme" = "Palmera";
+"Flugzeug" = "Avión";
+"Kein Symbol" = "Sin icono";
+
+/* Presets, Kategorien */
+"Silvester & Neujahr" = "Nochevieja y Año Nuevo";
+"Winter" = "Invierno";
+"Valentinstag & Liebe" = "San Valentín y amor";
+"Fasching" = "Carnaval";
+"Ostern" = "Pascua";
+"Frühling & Sommer" = "Primavera y verano";
+"Herbst & Halloween" = "Otoño y Halloween";
+"Weihnachten" = "Navidad";
+"Geburtstag & Feiern" = "Cumpleaños y fiestas";
+"Alltag" = "Día a día";
+"Effekte" = "Efectos";
+
+/* Presets, Motive */
+"Christbaum" = "Árbol de Navidad";
+"Frohe Weihnachten" = "Feliz Navidad";
+"Schlitten" = "Trineo";
+"Adventkerzen" = "Velas de Adviento";
+"Lichterkette" = "Guirnalda de luces";
+"Countdown" = "Cuenta atrás";
+"Guten Rutsch" = "Año entre fuegos artificiales";
+"Prosit Neujahr" = "Feliz Año Nuevo";
+"Sekt" = "Champán";
+"Glücksbringer" = "Buena suerte";
+"Countdown Neujahr" = "Cuenta atrás de Año Nuevo";
+"Schneefall" = "Nevada";
+"Schneemann" = "Muñeco de nieve";
+"Pinguine" = "Pingüinos";
+"Skifahrer" = "Esquiador";
+"Herzschlag" = "Latido";
+"Herzregen" = "Lluvia de corazones";
+"Hab dich lieb" = "Te quiero";
+"Pfeil ins Herz" = "Flecha de Cupido";
+"Konfetti" = "Confeti";
+"Luftschlangen" = "Serpentinas";
+"Clown" = "Payaso";
+"Frohe Ostern" = "Felices Pascuas";
+"Ostereier" = "Huevos de Pascua";
+"Osterhase" = "Conejo de Pascua";
+"Küken" = "Pollitos";
+"Blumenwiese" = "Prado con flores";
+"Regenschauer" = "Chubasco";
+"Sonne und Meer" = "Sol y mar";
+"Palmenstrand" = "Playa con palmeras";
+"Blätterfall" = "Caída de hojas";
+"Kürbisse" = "Calabazas";
+"Geister" = "Fantasmas";
+"Fledermäuse" = "Murciélagos";
+"Happy Halloween" = "Feliz Halloween";
+"Alles Gute" = "Feliz cumpleaños";
+"Geburtstagstorte" = "Tarta de cumpleaños";
+"Luftballons" = "Globos";
+"Disco" = "Disco";
+"Danke" = "Gracias";
+"Willkommen" = "Bienvenida";
+"Kaffeepause" = "Pausa para el café";
+"Gleich zurück" = "Vuelvo enseguida";
+"Bitte Ruhe" = "Silencio, por favor";
+"On Air" = "En el aire";
+"Feierabend" = "Fin de la jornada";
+"Kaminfeuer" = "Chimenea";
+"Aquarium" = "Acuario";
+"Regenbogen" = "Arcoíris";
+"Matrix" = "Matrix";
+"Sternenflug" = "Vuelo estelar";
+"Equalizer" = "Ecualizador";
+
+/* Installation */
+"Pixel Display installieren?" = "¿Instalar Pixel Display?";
+"Pixel Display aktualisieren?" = "¿Actualizar Pixel Display?";
+"Installiert ist Version {0}, diese hier ist {1}. Die bisherige App kommt in den Papierkorb. Deine Einstellungen bleiben erhalten." = "Está instalada la versión {0}, esta es la {1}. La app actual se mueve a la papelera. Tus ajustes se conservan.";
+"Die App wird in den Ordner „Programme“ gelegt und danach geöffnet." = "La app se coloca en la carpeta Aplicaciones y después se abre.";
+"Installieren" = "Instalar";
+"Jetzt aktualisieren" = "Actualizar ahora";
+"Nur hier öffnen" = "Solo abrir aquí";
+"Die Installation hat nicht geklappt." = "La instalación no ha funcionado.";
+"Du kannst die App auch selbst in den Ordner „Programme“ ziehen." = "También puedes arrastrar la app a la carpeta Aplicaciones.";
+"Pixel Display läuft noch. Bitte beende die App und versuche es noch einmal." = "Pixel Display sigue abierto. Cierra la app e inténtalo de nuevo.";

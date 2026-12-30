@@ -14,10 +14,14 @@ final class Models {
             .receive(on: DispatchQueue.main).sink { [claude, countdown] _ in claude.connectionChanged(); countdown.connectionChanged() }.store(in: &subscriptions)
         link.$detected.combineLatest(link.$manualSize).dropFirst()
             .receive(on: DispatchQueue.main).sink { [claude, countdown] _ in claude.show(); countdown.connectionChanged() }.store(in: &subscriptions)
-        // Claude-Anzeige und Countdown lösen einander ab, jeder andere Inhalt beendet beide.
-        link.onOtherContent = { [claude, countdown] in claude.setActive(false); countdown.stop() }
-        claude.onStart = { [countdown] in countdown.stop() }
-        countdown.isReady = { [link] in link.isConnected && (link.detected ?? link.manualSize) != nil }
+        // Auf eigenen Plätzen laufen Claude-Anzeige und Countdown nebeneinander. Es endet nur, was überschrieben wird,
+        // und „Nur anzeigen“ endet mit jedem anderen Inhalt.
+        link.onOccupy = { [claude, countdown] slot in
+            if claude.slot == 0 || claude.slot == slot { claude.setActive(false) }
+            if countdown.slot == 0 || countdown.slot == slot { countdown.stop() }
+        }
+        link.onScreenChange = { [claude, countdown] in claude.show(); countdown.connectionChanged() }
+        countdown.isReady = { [link, weak countdown] in link.isConnected && (link.detected ?? link.manualSize) != nil && link.mayUpdate(slot: countdown?.slot ?? 0) }
         countdown.onActiveChange = { [link] in link.keepConnected(for: "countdown", $0) }
         countdown.transmit = { [link] p, slot, done in
             let f = p.frames(link.size)
@@ -132,6 +136,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         UserDefaults.standard.set(i.representedObject as? String, forKey: "page")
         show()
     }
-    @objc private func toggleClaude() { Models.shared.claude.setActive(!Models.shared.claude.active) }
+    @objc private func toggleClaude() {
+        let claude = Models.shared.claude
+        if claude.active { claude.turnOff() }
+        else if claude.overwritesUnknown { UserDefaults.standard.set(Page.claude.rawValue, forKey: "page"); show() } // dort kommt die Rückfrage
+        else { claude.turnOn() }
+    }
     @objc private func quit() { Self.quitApp() }
 }

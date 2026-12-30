@@ -87,7 +87,7 @@ struct SettingsPage: View {
         }
         .formStyle(.grouped)
         .confirmationDialog(tr("Gesamten Display-Speicher löschen?"), isPresented: $confirmClear) {
-            Button(tr("Alles löschen"), role: .destructive) { link.send("Speicher löschen", .clearAll) { Models.shared.slots.deleted(1..<11, on: $0) } }
+            Button(tr("Alles löschen"), role: .destructive) { (1..<11).forEach { link.occupy($0, screen: nil) }; link.send("Speicher löschen", .clearAll, fromMode: true) { Models.shared.slots.deleted(1..<11, on: $0) } }
         } message: { Text(tr("Alle gespeicherten Inhalte und Einstellungen im Display gehen verloren. Das lässt sich nicht rückgängig machen.")) }
     }
 }
