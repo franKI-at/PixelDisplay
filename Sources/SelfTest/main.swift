@@ -166,6 +166,22 @@ check("Akzente der Pixelschrift", "áàâãéèêëíìîïóòôõúùûñç¡�
 check("Sprachwahl", Localization.match(["de-AT", "en-US"], available: ["de", "en"]) == "de" && Localization.match(["fr-FR", "de"], available: ["de", "en"]) == "de"
     && Localization.match(["ja-JP"], available: ["de", "en"]) == "en" && Localization.match([], available: ["de", "en"]) == "en")
 
+// Updates
+import CryptoKit
+func answer(_ tag: String, _ names: [String], pre: Bool = false) -> Data {
+    let assets = names.map { "{\"name\":\"\($0)\",\"browser_download_url\":\"https://example.com/\($0)\"}" }.joined(separator: ",")
+    return Data("{\"tag_name\":\"\(tag)\",\"html_url\":\"https://example.com\",\"draft\":false,\"prerelease\":\(pre),\"assets\":[\(assets)]}".utf8)
+}
+check("Update erkannt", Release(json: answer("v0.807", ["x.zip", "P.dmg", "P.dmg.sig"])).map { $0.version == "0.807" && $0.image.lastPathComponent == "P.dmg" && $0.signature.lastPathComponent == "P.dmg.sig" } == true)
+check("Kein Update ohne Unterschrift, als Vorabversion oder mit unlesbarer Version", Release(json: answer("v0.807", ["P.dmg"])) == nil && Release(json: answer("v0.807", ["P.dmg", "P.dmg.sig"], pre: true)) == nil
+    && Release(json: answer("neu", ["P.dmg", "P.dmg.sig"])) == nil && Release(json: Data("Unsinn".utf8)) == nil)
+check("Versionen vergleichen", Release.isNewer("0.807", than: "0.806") && Release.isNewer("1.0", than: "0.999") && Release.isNewer("1.0.1", than: "1.0")
+    && !Release.isNewer("0.806", than: "0.806") && !Release.isNewer("1.0", than: "1.0.0") && !Release.isNewer("0.805", than: "0.806") && !Release.isNewer("x", than: "0.806"))
+let testKey = Curve25519.Signing.PrivateKey(), testPublic = testKey.publicKey.rawRepresentation.base64EncodedString(), payload = Data("Update".utf8)
+let mark = Data((try! testKey.signature(for: payload).base64EncodedString() + "\n").utf8)
+check("Unterschrift", Release.isGenuine(payload, signature: mark, key: testPublic) && !Release.isGenuine(payload + [0], signature: mark, key: testPublic)
+    && !Release.isGenuine(payload, signature: mark) && !Release.isGenuine(payload, signature: Data(), key: testPublic))
+
 // Sichtprobe in der Konsole
 for y in 0..<16 { print((0..<t.strip.width).map { t.strip[$0, y] == .black ? "·" : "█" }.joined()) }
 print(failed == 0 ? "Alle Tests bestanden" : "\(failed) Tests fehlgeschlagen")

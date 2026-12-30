@@ -75,9 +75,9 @@ enum Installer {
     }
 
     /// Erst vollständig kopieren, dann tauschen: Bricht das Kopieren ab, bleibt die alte App unberührt.
-    private static func copy(_ source: URL, to target: URL) throws {
+    nonisolated static func copy(_ source: URL, to target: URL) throws {
         let fm = FileManager.default
-        let temp = try fm.url(for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: folder, create: true)
+        let temp = try fm.url(for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: target.deletingLastPathComponent(), create: true)
         defer { try? fm.removeItem(at: temp) }
         let fresh = temp.appendingPathComponent(target.lastPathComponent)
         try fm.copyItem(at: source, to: fresh)

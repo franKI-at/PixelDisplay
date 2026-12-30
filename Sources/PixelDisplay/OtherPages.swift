@@ -83,6 +83,7 @@ struct SettingsPage: View {
             Section(tr("Zurücksetzen")) {
                 Button(tr("Display-Speicher löschen …"), role: .destructive) { confirmClear = true }.disabled(!link.isConnected)
             }
+            UpdateSection()
             LegalSection()
         }
         .formStyle(.grouped)

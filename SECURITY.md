@@ -22,4 +22,5 @@ Once a fix is released, the problem is described in the release notes, with cred
 
 - The app is not notarized by Apple. Only download it from the [releases page](https://github.com/franKI-at/PixelDisplay/releases), or build it yourself with `bash build.sh`.
 - A display without a password can be controlled by anyone within Bluetooth range. That is a property of the hardware, and the app cannot change it.
-- The app itself collects no data. For the optional Claude limits it runs Claude Code and never reads your credentials.
+- The app installs an update only if its Ed25519 signature matches the public key built into the app (`Sources/PixelCore/Update.swift`). The private key is not part of this repository.
+- The app itself collects no data. Its daily update check, which can be turned off, asks GitHub for the latest release. For the optional Claude limits it runs Claude Code and never reads your credentials.

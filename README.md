@@ -17,6 +17,7 @@ No account, no cloud, no tracking: the app talks directly to your display.
 - **Clock, stopwatch and scoreboard**, brightness and orientation
 - **Slots 1 to 10** with a preview of what you stored
 - **Claude limits**: shows your 5-hour and weekly usage, in turn with the other slots (optional)
+- **Updates** found, downloaded and installed by the app, once you agree
 - Keeps running in the menu bar and can start at login
 - **Six languages**: English, German, Spanish, French, Italian and Portuguese, following macOS or chosen by hand
 
@@ -52,7 +53,23 @@ build it yourself:
 2. Open **System Settings › Privacy & Security**.
 3. Next to “Pixel Display” at the bottom, click **Open Anyway** and confirm.
 
-This is needed once per version. macOS may also ask for Bluetooth access again after an update.
+This is needed once per version that you download yourself. macOS may also ask for Bluetooth access again after an update.
+
+### Updates
+
+From version 0.807 on, the app asks GitHub for a new version once a day and shows it in the window and in the menu bar. It installs one
+only when you click, and only if the file carries the developer's signature. The previous version goes to the Trash. You can turn the
+search off or start it yourself under **Settings › Updates**. If you have version 0.806 or older, install the new one by hand once.
+
+If an update fails, the installed version stays as it is. The full message is under **Settings › Updates**:
+
+| Message | What it means and what to do |
+|---|---|
+| The update is damaged or does not come from the developer. | The download was incomplete, or the file does not match its signature or version. Try again. If it keeps happening, do not install the file by hand, and [report it](SECURITY.md). |
+| GitHub answered with error … | GitHub is unavailable or limits the number of requests, usually for an hour at most. Try again later. |
+| GitHub’s answer contains no update that the app can install by itself. | The newest release has no signed file. Get it from the [releases page](../../releases). |
+| Version … does not run on this Mac. | The new version needs a newer macOS or another processor. Keep the current version, or build the app from source. |
+| Another message, for example about missing permission or no internet connection | It comes from macOS. Check the connection, and whether your account may change the Applications folder. Otherwise install the DMG by hand. |
 
 ## Good to know
 

@@ -2,6 +2,11 @@
 
 Versions count up in steps of 0.001 until the 1.0 release.
 
+## 0.807 – 2026-12-30
+
+- Updates: the app looks for a new version once a day, then downloads and installs it with one click. The search can be turned off in Settings.
+- Updates are only installed if they carry the developer's signature
+
 ## 0.806 – 2026-12-30
 
 - New languages: Spanish, French, Italian and Portuguese (Brazil), for the app and for the texts on the display

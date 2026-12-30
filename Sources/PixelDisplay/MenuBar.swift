@@ -52,6 +52,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         for name in [NSWindow.didBecomeKeyNotification, NSWindow.didChangeOcclusionStateNotification] {
             NotificationCenter.default.addObserver(self, selector: #selector(windowAppeared), name: name, object: nil)
         }
+        Updater.shared.onChange = { [weak self] in self?.updateChanged() }
+        Updater.shared.start()
+    }
+    /// Ein Pfeil neben dem Symbol weist auf ein Update hin, auch wenn das Fenster geschlossen ist.
+    private func updateChanged() {
+        let r = Updater.shared.release
+        item.length = r == nil ? NSStatusItem.squareLength : NSStatusItem.variableLength
+        item.button?.imagePosition = .imageLeading
+        item.button?.title = r == nil ? "" : "↓"
+        item.button?.toolTip = "Pixel Display" + (r.map { " – " + tr("Version {0} ist da", $0.version) } ?? "")
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ app: NSApplication) -> Bool { false }
     func applicationShouldHandleReopen(_ app: NSApplication, hasVisibleWindows: Bool) -> Bool {
@@ -117,6 +127,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             func p(_ v: Double?) -> String { v.map { "\(Int($0.rounded())) %" } ?? "–" }
             info(tr("Claude: 5 Std. {0} · Woche {1}", p(u.session), p(u.week)))
         }
+        if let r = Updater.shared.release {
+            m.addItem(.separator())
+            add(tr("Version {0} installieren …", r.version), #selector(installUpdate)).isEnabled = Updater.shared.state != .installing
+        }
         m.addItem(.separator())
         _ = add(tr("Pixel Display öffnen"), #selector(show))
         for page in Page.allCases {
@@ -142,5 +156,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         else if claude.overwritesUnknown { UserDefaults.standard.set(Page.claude.rawValue, forKey: "page"); show() } // dort kommt die Rückfrage
         else { claude.turnOn() }
     }
+    /// Mit Fenster, damit Fortschritt und Fehler zu sehen sind.
+    @objc private func installUpdate() { show(); Updater.shared.install() }
     @objc private func quit() { Self.quitApp() }
 }

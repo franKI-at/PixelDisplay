@@ -14,7 +14,7 @@ body:
     attributes:
       label: App version / App-Version
       description: "Settings › About and Legal / Einstellungen › Info und Rechtliches"
-      placeholder: "0.806"
+      placeholder: "0.807"
     validations:
       required: true
   - type: input

@@ -60,6 +60,7 @@ struct RootView: View {
             .navigationSplitViewColumnWidth(190)
         } detail: {
             VStack(spacing: 0) {
+                UpdateBanner().id(language.code)
                 Group {
                     switch page {
                     case .text: TextPage()

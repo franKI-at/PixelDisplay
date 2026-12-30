@@ -227,7 +227,7 @@
 "Unabhängiges Projekt" = "Proyecto independiente";
 "Pixel Display ist weder mit dem Hersteller der Displays oder von „iPixel Color“ noch mit Anthropic verbunden. Genannte Namen und Marken gehören ihren Inhabern und dienen nur der Beschreibung." = "Pixel Display no está vinculado al fabricante de las pantallas ni al de “iPixel Color”, ni tampoco a Anthropic. Los nombres y marcas pertenecen a sus titulares y solo se usan como descripción.";
 "Datenschutz" = "Privacidad";
-"Die App sammelt keine Daten. Inhalte gehen per Bluetooth direkt an das Display, Einstellungen und Vorschauen bleiben auf diesem Mac. Nur die Claude-Limits brauchen das Internet: Dafür startet die App Claude Code, das sie bei Anthropic abfragt." = "La app no recopila datos. Los contenidos van directamente a la pantalla por Bluetooth; los ajustes y las vistas previas se quedan en este Mac. Solo los límites de Claude necesitan internet: para ello, la app ejecuta Claude Code, que los consulta a Anthropic.";
+"Die App sammelt keine Daten. Inhalte gehen per Bluetooth direkt an das Display, Einstellungen und Vorschauen bleiben auf diesem Mac. Das Internet brauchen nur zwei Funktionen: Die Suche nach Updates fragt GitHub, das dabei wie jede Website deine IP-Adresse sieht. Für die Claude-Limits startet die App Claude Code, das sie bei Anthropic abfragt." = "La app no recopila datos. Los contenidos van directamente a la pantalla por Bluetooth; los ajustes y las vistas previas se quedan en este Mac. Solo dos funciones necesitan internet: la búsqueda de actualizaciones consulta a GitHub, que ve tu dirección IP como cualquier sitio web. Para los límites de Claude, la app ejecuta Claude Code, que los consulta a Anthropic.";
 "Fertig" = "Listo";
 
 /* Menüleiste */
@@ -344,3 +344,23 @@
 "Die Installation hat nicht geklappt." = "La instalación no ha funcionado.";
 "Du kannst die App auch selbst in den Ordner „Programme“ ziehen." = "También puedes arrastrar la app a la carpeta Aplicaciones.";
 "Pixel Display läuft noch. Bitte beende die App und versuche es noch einmal." = "Pixel Display sigue abierto. Cierra la app e inténtalo de nuevo.";
+
+/* Updates */
+"Updates" = "Actualizaciones";
+"Installiert: Version {0}" = "Instalada: versión {0}";
+"Jetzt suchen" = "Buscar ahora";
+"Das ist die neueste Version." = "Es la versión más reciente.";
+"Automatisch nach Updates suchen" = "Buscar actualizaciones automáticamente";
+"Einmal am Tag bei GitHub. Installiert wird erst, wenn du zustimmst." = "Una vez al día en GitHub. No se instala nada sin tu permiso.";
+"Version {0} ist da" = "La versión {0} está disponible";
+"Was ist neu?" = "¿Qué hay de nuevo?";
+"Installieren und neu starten" = "Instalar y reiniciar";
+"Download öffnen …" = "Abrir descarga …";
+"Update wird installiert …" = "Instalando la actualización …";
+"Version {0} installieren …" = "Instalar la versión {0} …";
+"Pixel Display neu starten?" = "¿Reiniciar Pixel Display?";
+"Deine Zeichnung geht beim Neustart verloren. Sichere sie vorher als PNG, wenn du sie behalten willst." = "Tu dibujo se perderá al reiniciar. Guárdalo antes como PNG si quieres conservarlo.";
+"Die Antwort von GitHub enthält kein Update, das die App selbst installieren kann." = "La respuesta de GitHub no contiene ninguna actualización que la app pueda instalar por sí misma.";
+"GitHub antwortet mit Fehler {0}. Versuche es später noch einmal." = "GitHub respondió con el error {0}. Inténtalo más tarde.";
+"Das Update ist beschädigt oder stammt nicht vom Entwickler. Es wurde nicht installiert." = "La actualización está dañada o no procede del desarrollador. No se ha instalado.";
+"Version {0} läuft nicht auf diesem Mac." = "La versión {0} no funciona en este Mac.";

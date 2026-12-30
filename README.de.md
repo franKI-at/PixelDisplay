@@ -17,6 +17,7 @@ Ohne Konto, ohne Cloud, ohne Tracking: Die App spricht direkt mit deinem Display
 - **Uhr, Stoppuhr und Spielstand**, Helligkeit und Ausrichtung
 - **Speicherplätze 1 bis 10** mit Vorschau des Gespeicherten
 - **Claude-Limits**: zeigt deinen Verbrauch für 5 Stunden und Woche, im Wechsel mit den anderen Plätzen (optional)
+- **Updates** sucht, lädt und installiert die App selbst, sobald du zustimmst
 - Läuft in der Menüleiste weiter und startet auf Wunsch bei der Anmeldung
 - **Sechs Sprachen**: Deutsch, Englisch, Spanisch, Französisch, Italienisch und Portugiesisch, nach macOS oder von Hand gewählt
 
@@ -53,6 +54,23 @@ Quelle vertraust, oder baue sie selbst:
 3. Klicke unten bei „Pixel Display“ auf **Dennoch öffnen** und bestätige.
 
 Das ist einmal je Version nötig. Nach einer Aktualisierung fragt macOS eventuell auch noch einmal nach Bluetooth.
+
+### Updates
+
+Ab Version 0.807 fragt die App einmal am Tag bei GitHub nach einer neuen Version und zeigt sie im Fenster und in der Menüleiste an.
+Installiert wird erst nach einem Klick und nur, wenn die Datei die Unterschrift des Entwicklers trägt. Die bisherige Version kommt in
+den Papierkorb. Unter **Einstellungen › Updates** kannst du die Suche abschalten oder selbst starten. Wer Version 0.806 oder älter hat,
+installiert die neue einmal von Hand.
+
+Klappt ein Update nicht, bleibt die installierte Version unverändert. Die vollständige Meldung steht unter **Einstellungen › Updates**:
+
+| Meldung | Bedeutung und Abhilfe |
+|---|---|
+| Das Update ist beschädigt oder stammt nicht vom Entwickler. | Der Download war unvollständig, oder die Datei passt nicht zu Unterschrift oder Version. Versuche es noch einmal. Bleibt es dabei, installiere die Datei nicht von Hand und [melde es](SECURITY.md). |
+| GitHub antwortet mit Fehler … | GitHub ist nicht erreichbar oder begrenzt die Zahl der Anfragen, meist für höchstens eine Stunde. Versuche es später noch einmal. |
+| Die Antwort von GitHub enthält kein Update, das die App selbst installieren kann. | Zum neuesten Release fehlt eine unterschriebene Datei. Lade es von der [Release-Seite](../../releases). |
+| Version … läuft nicht auf diesem Mac. | Die neue Version braucht ein neueres macOS oder einen anderen Prozessor. Bleib bei der jetzigen Version oder baue die App selbst. |
+| Andere Meldungen, etwa zu fehlenden Rechten oder fehlendem Internet | Sie kommen von macOS. Prüfe die Verbindung und ob dein Konto den Ordner „Programme“ ändern darf. Sonst installiere die DMG-Datei von Hand. |
 
 ## Gut zu wissen
 
