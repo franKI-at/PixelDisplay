@@ -1,0 +1,36 @@
+PIXEL DISPLAY INSTALLIEREN
+
+1. Doppelklicke auf „Pixel Display“ und dann auf „Installieren“.
+   Oder ziehe die App auf den Ordner „Applications“ (Programme).
+2. Erlaube beim ersten Start den Zugriff auf Bluetooth.
+3. Klicke oben rechts auf „Display verbinden“.
+   Die App auf dem iPhone muss dafür geschlossen sein.
+
+macOS meldet, dass die App nicht überprüft werden kann?
+Das liegt daran, dass sie nicht bei Apple registriert ist. Öffne sie nur, wenn
+du der Quelle vertraust:
+- Schließe die Meldung mit „Fertig“, nicht mit „In den Papierkorb legen“.
+- Öffne Systemeinstellungen > Datenschutz & Sicherheit.
+- Klicke unten bei „Pixel Display“ auf „Dennoch öffnen“ und bestätige.
+Das ist nur einmal je Version nötig.
+
+Entfernen: Beende die App und lege sie aus „Programme“ in den Papierkorb.
+
+
+INSTALLING PIXEL DISPLAY
+
+1. Double-click “Pixel Display”, then click “Install”.
+   Or drag the app onto the “Applications” folder.
+2. Allow Bluetooth access when the app starts for the first time.
+3. Click “Connect display” at the top right.
+   The app on your iPhone must be closed.
+
+macOS says the app cannot be verified?
+This is because it is not registered with Apple. Only open it if you trust the
+source:
+- Close the message with “Done”, not with “Move to Trash”.
+- Open System Settings > Privacy & Security.
+- Next to “Pixel Display” at the bottom, click “Open Anyway” and confirm.
+You only need to do this once per version.
+
+Removing: quit the app and move it from Applications to the Trash.

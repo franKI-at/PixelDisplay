@@ -1,0 +1,30 @@
+name: Bug report / Fehler melden
+description: Something does not work / Etwas funktioniert nicht
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Was ist passiert?
+      description: Steps, what you expected and any message shown. / Schritte, was du erwartet hast und welche Meldung erschien.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version / App-Version
+      description: "Settings › About and Legal / Einstellungen › Info und Rechtliches"
+      placeholder: "0.803"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac / macOS-Version und Mac
+      placeholder: "macOS 27, MacBook Pro M3"
+  - type: input
+    id: display
+    attributes:
+      label: Display size and device type / Displaygröße und Gerätetyp
+      description: "Settings › Device / Einstellungen › Gerät"
+      placeholder: "64 × 16, 131"

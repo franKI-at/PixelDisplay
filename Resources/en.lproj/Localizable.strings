@@ -1,0 +1,327 @@
+/* Links der deutsche Text aus dem Code (nicht ändern), rechts die Übersetzung. {0}, {1} stehen für Werte. */
+
+/* Seiten */
+"Text" = "Text";
+"Bild & GIF" = "Image & GIF";
+"Zeichnen" = "Draw";
+"Presets" = "Presets";
+"Claude-Limits" = "Claude Limits";
+"Uhr & Extras" = "Clock & Extras";
+"Speicherplätze" = "Slots";
+"Einstellungen" = "Settings";
+
+/* Verbindung */
+"Pixel Display beenden" = "Quit Pixel Display";
+"Zeichnung: Widerrufen" = "Drawing: Undo";
+"Verbinde mit {0} …" = "Connecting to {0} …";
+"Display verbinden" = "Connect display";
+"Trennen" = "Disconnect";
+"Abbrechen" = "Cancel";
+"Displays in der Nähe" = "Nearby displays";
+"Noch nichts gefunden. Das Display lässt nur eine Verbindung zu. Schließe deshalb die App auf dem iPhone." = "Nothing found yet. The display accepts only one connection, so close the app on your iPhone.";
+"Alle Bluetooth-Geräte zeigen" = "Show all Bluetooth devices";
+"Bluetooth wird gestartet … Falls macOS nach der Bluetooth-Erlaubnis fragt, bitte zustimmen." = "Starting Bluetooth … If macOS asks for Bluetooth access, please allow it.";
+"Bluetooth ist nicht erlaubt (Systemeinstellungen › Datenschutz & Sicherheit › Bluetooth)" = "Bluetooth access is not allowed (System Settings › Privacy & Security › Bluetooth)";
+"Bluetooth ist ausgeschaltet" = "Bluetooth is turned off";
+"Dieser Mac unterstützt kein Bluetooth LE" = "This Mac does not support Bluetooth LE";
+"Keine Verbindung. Ist das Display eingeschaltet und die iPhone-App geschlossen?" = "No connection. Is the display switched on and the iPhone app closed?";
+"Verbindung getrennt" = "Connection lost";
+"Kein Display verbunden" = "No display connected";
+"{0}: erledigt" = "{0}: done";
+"Das Display antwortet nicht. Falls das so bleibt, kurz vom Strom trennen und neu verbinden." = "The display is not responding. If this continues, unplug it briefly and reconnect.";
+"Zeitüberschreitung beim Senden" = "Sending timed out";
+"Displaygröße nicht erkannt. Bitte unter „Einstellungen“ auswählen." = "Display size not recognized. Please choose it in Settings.";
+"Verbindung fehlgeschlagen: {0}" = "Connection failed: {0}";
+"Verbindung zum Display getrennt" = "Connection to the display lost";
+"Dieses Gerät ist kein iPixel-Display" = "This device is not an iPixel display";
+"Rückkanal: {0}" = "Return channel: {0}";
+"unbekannt" = "unknown";
+"Verbinde zuerst oben rechts ein Display." = "Connect a display at the top right first.";
+
+/* Senden */
+"Vorschau des Displays" = "Display preview";
+"Speichern auf" = "Save to";
+"Nur anzeigen" = "Show only";
+"Platz {0}" = "Slot {0}";
+"Senden" = "Send";
+
+/* Text */
+"Hallo Welt!" = "Hello world!";
+"Text eingeben" = "Enter text";
+"Der Text ist zu lang für das Display. Bitte kürzen." = "The text is too long for the display. Please shorten it.";
+"Der Text ist breiter als das Display. Wähle eine Laufschrift, damit er ganz zu sehen ist." = "The text is wider than the display. Choose a scrolling animation to show all of it.";
+"Schrift" = "Font";
+"Schriftart" = "Typeface";
+"Pixel groß" = "Pixel large";
+"Pixel klein" = "Pixel small";
+"Fett" = "Bold";
+"Größe" = "Size";
+"Höhe verschieben: {0}" = "Vertical offset: {0}";
+"Strichstärke" = "Stroke weight";
+"Darstellung" = "Appearance";
+"Textfarbe" = "Text color";
+"Hintergrundfarbe" = "Background color";
+"Hintergrund" = "Background";
+"Animation" = "Animation";
+"Keine" = "None";
+"Laufschrift nach links" = "Scroll left";
+"Laufschrift nach rechts" = "Scroll right";
+"Nach oben" = "Scroll up";
+"Nach unten" = "Scroll down";
+"Blinken" = "Blink";
+"Pulsieren" = "Pulse";
+"Schneeflocken" = "Snowflakes";
+"Laser" = "Laser";
+"Tempo" = "Speed";
+"Regenbogen-Effekt" = "Rainbow effect";
+"Aus" = "Off";
+"Effekt {0}" = "Effect {0}";
+"Als Grafik senden" = "Send as image";
+"Falls dein Display Text oder Emoji falsch anzeigt. Überträgt langsamer." = "Use this if your display shows text or emoji incorrectly. Transfers more slowly.";
+"Text „{0}“" = "Text “{0}”";
+
+/* Bild */
+"„{0}“ ist kein lesbares Bild." = "“{0}” is not a readable image.";
+"Lange Animation: Es werden nur die ersten {0} Bilder verwendet." = "Long animation: only the first {0} frames are used.";
+"Bild oder GIF hierher ziehen" = "Drag an image or GIF here";
+"PNG, JPEG, HEIC, WebP oder animiertes GIF" = "PNG, JPEG, HEIC, WebP or animated GIF";
+"Datei wählen …" = "Choose file …";
+"{0} Bilder" = "{0} frames";
+"Andere Datei …" = "Other file …";
+"Im Editor bearbeiten" = "Edit in Draw";
+"Einpassen" = "Fit";
+"Füllen (Ränder abschneiden)" = "Fill (crop edges)";
+"Ganz zeigen (schwarze Ränder)" = "Show all (black borders)";
+"Verzerren" = "Stretch";
+"Weich skalieren" = "Smooth scaling";
+"Für Pixel-Art ausschalten" = "Turn off for pixel art";
+"Bild" = "Image";
+
+/* Zeichnen */
+"Stift" = "Pen";
+"Radierer" = "Eraser";
+"Füllen" = "Fill";
+"Pipette" = "Eyedropper";
+"Werkzeug" = "Tool";
+"Stift: {0} px" = "Pen: {0} px";
+"Widerrufen" = "Undo";
+"Leeren" = "Clear";
+"Als PNG sichern" = "Save as PNG";
+"Farbe" = "Color";
+"Farbe {0}, {1}, {2}" = "Color {0}, {1}, {2}";
+"Live zeichnen" = "Draw live";
+"Live-Zeichnen" = "Live drawing";
+"Jeder Strich erscheint sofort auf dem Display" = "Every stroke appears on the display immediately";
+"Zeichenfläche" = "Canvas";
+"Zeichnung" = "Drawing";
+"Pixelbild" = "Pixel image";
+
+/* Claude */
+"Claude anmelden" = "Claude sign-in";
+"Fertig. Du kannst dieses Fenster schließen." = "Done. You can close this window.";
+"Einmalig bei Claude anmelden, damit die App deine Limits abfragen kann. Es öffnet sich ein Terminalfenster und danach dein Browser." = "Sign in to Claude once so the app can check your limits. A Terminal window opens, then your browser.";
+"Anmelden …" = "Sign in …";
+"Ich bin angemeldet" = "I am signed in";
+"Claude Code wurde auf diesem Mac nicht gefunden. Installiere die Claude-App oder Claude Code." = "Claude Code was not found on this Mac. Install the Claude app or Claude Code.";
+"Erneut suchen" = "Search again";
+"Claude hat gerade keine Limits geliefert. Die App versucht es weiter." = "Claude returned no limits just now. The app will keep trying.";
+"Erneut versuchen" = "Try again";
+"Auf dem Display anzeigen" = "Show on the display";
+"Aktualisiert sich von selbst und läuft nach einem Neustart weiter. Endet, sobald du etwas anderes sendest." = "Updates by itself and continues after a restart. Ends as soon as you send something else.";
+"Aktualisieren" = "Refresh";
+"Alle {0} Minuten" = "Every {0} minutes";
+"5 Stunden" = "5 hours";
+"Woche" = "Week";
+"Stand" = "Updated";
+"noch keine Daten" = "no data yet";
+"Jetzt abfragen" = "Check now";
+"{0} % verbraucht" = "{0}% used";
+"Beginnt neu: {0}" = "Resets: {0}";
+
+/* Uhr und Extras */
+"Uhr" = "Clock";
+"Stil" = "Style";
+"Stil {0}" = "Style {0}";
+"Datum anzeigen" = "Show date";
+"24-Stunden-Format" = "24-hour format";
+"Uhr anzeigen" = "Show clock";
+"Nur Uhrzeit stellen" = "Set time only";
+"Uhrzeit stellen" = "Set time";
+"Stoppuhr" = "Stopwatch";
+"Start" = "Start";
+"Pause" = "Pause";
+"Stopp" = "Stop";
+"Spielstand" = "Score";
+"Team {0}: {1}" = "Team {0}: {1}";
+"Spielstand anzeigen" = "Show score";
+"Zurücksetzen" = "Reset";
+
+/* Speicherplätze */
+"Unbekannt" = "Unknown";
+"Leer" = "Empty";
+"Anzeigen" = "Show";
+"Löschen" = "Delete";
+"Platz {0} löschen" = "Delete slot {0}";
+"Platz {0} auf dem Display löschen?" = "Delete slot {0} on the display?";
+"Beim Senden wählst du unten links einen Platz. Der Inhalt bleibt dann im Display gespeichert, auch ohne Mac. Die Vorschau zeigt, was zuletzt von diesem Mac kam: Das Display lässt sich nicht auslesen, Änderungen vom iPhone erscheinen hier nicht." = "Choose a slot at the bottom left when sending. The content then stays stored in the display, even without the Mac. The preview shows what was last sent from this Mac: the display cannot be read, so changes made on the iPhone do not appear here.";
+
+/* Einstellungen */
+"Sprache" = "Language";
+"App" = "App";
+"Texte der Presets" = "Preset texts";
+"Automatisch (wie macOS)" = "Automatic (same as macOS)";
+"Wie die App" = "Same as the app";
+"Menüs und Dialoge, die von macOS stammen, wechseln erst nach einem Neustart der App." = "Menus and dialogs provided by macOS change after the app is restarted.";
+"Display" = "Display";
+"Anzeige" = "Screen";
+"Einschalten" = "Turn on";
+"Ausschalten" = "Turn off";
+"Helligkeit" = "Brightness";
+"Ausrichtung" = "Orientation";
+"Position {0}" = "Position {0}";
+"Displaygröße" = "Display size";
+"Automatisch erkennen" = "Detect automatically";
+"Erkannt" = "Detected";
+"Gerätetyp" = "Device type";
+"Firmware" = "Firmware";
+"Gerät" = "Device";
+"Ohne verbundenes Display nutzt die Vorschau 64 × 16." = "Without a connected display, the preview uses 64 × 16.";
+"Display-Speicher löschen …" = "Erase display memory …";
+"Gesamten Display-Speicher löschen?" = "Erase the entire display memory?";
+"Alles löschen" = "Erase everything";
+"Speicher löschen" = "Erase memory";
+"Alle gespeicherten Inhalte und Einstellungen im Display gehen verloren. Das lässt sich nicht rückgängig machen." = "All content and settings stored in the display will be lost. This cannot be undone.";
+"Autostart" = "Start at login";
+"Beim Anmelden automatisch starten" = "Start automatically at login";
+"Ziehe die App zuerst in den Ordner „Programme“ und öffne sie dort. Sonst findet macOS sie später eventuell nicht mehr." = "First move the app to the Applications folder and open it there. Otherwise macOS may not find it later.";
+"macOS wartet noch auf deine Erlaubnis." = "macOS is still waiting for your permission.";
+"Systemeinstellungen öffnen" = "Open System Settings";
+
+/* Rechtliches */
+"Info und Rechtliches" = "About and Legal";
+"Version" = "Version";
+"Urheber" = "Copyright";
+"GitHub" = "GitHub";
+"Lizenzen" = "Licenses";
+"Lizenztexte anzeigen" = "Show license texts";
+"Pixel Display steht unter der MIT-Lizenz und wird ohne Gewähr bereitgestellt. Enthalten sind Teile von pypixelcolor (MIT, © 2025 Lucas Balmès) und Adafruit GFX (BSD, © 2012 Adafruit Industries)." = "Pixel Display is released under the MIT License and provided without warranty. It contains parts of pypixelcolor (MIT, © 2025 Lucas Balmès) and Adafruit GFX (BSD, © 2012 Adafruit Industries).";
+"Unabhängiges Projekt" = "Independent project";
+"Pixel Display ist weder mit dem Hersteller der Displays oder von „iPixel Color“ noch mit Anthropic verbunden. Genannte Namen und Marken gehören ihren Inhabern und dienen nur der Beschreibung." = "Pixel Display is not affiliated with the maker of the displays or of “iPixel Color”, nor with Anthropic. Names and trademarks belong to their owners and are used for description only.";
+"Datenschutz" = "Privacy";
+"Die App sammelt keine Daten. Inhalte gehen per Bluetooth direkt an das Display, Einstellungen und Vorschauen bleiben auf diesem Mac. Nur die Claude-Limits brauchen das Internet: Dafür startet die App Claude Code, das sie bei Anthropic abfragt." = "The app collects no data. Content goes straight to the display via Bluetooth; settings and previews stay on this Mac. Only the Claude limits need the internet: for these, the app runs Claude Code, which requests them from Anthropic.";
+"Fertig" = "Done";
+
+/* Menüleiste */
+"Verbunden: {0}" = "Connected: {0}";
+"Claude: 5 Std. {0} · Woche {1}" = "Claude: 5 h {0} · week {1}";
+"Pixel Display öffnen" = "Open Pixel Display";
+"Claude-Limits auf dem Display" = "Claude limits on the display";
+
+/* Presets, Seite */
+"Passt gerade" = "In season";
+"Läuft, täglich neu" = "Running, updates daily";
+"Täglich neu" = "Updates daily";
+"An das Display senden" = "Send to the display";
+"Klick auf ein Motiv sendet es an das Display." = "Click a design to send it to the display.";
+"{0}, {1} Motive" = "{0}, {1} designs";
+"aufgeklappt" = "expanded";
+"zugeklappt" = "collapsed";
+
+/* Eigene Countdowns */
+"Eigene Countdowns" = "My countdowns";
+"Neuer Countdown" = "New countdown";
+"Geburtstag, Urlaub, Hochzeit …" = "Birthday, vacation, wedding …";
+"Bearbeiten" = "Edit";
+"Sichern" = "Save";
+"Name" = "Name";
+"z. B. Geburtstag Mama" = "e.g. Mom’s birthday";
+"Datum" = "Date";
+"Jedes Jahr wiederholen" = "Repeat every year";
+"Für Geburtstage und Jahrestage" = "For birthdays and anniversaries";
+"Symbol" = "Icon";
+"Torte" = "Cake";
+"Geschenk" = "Gift";
+"Herz" = "Heart";
+"Stern" = "Star";
+"Palme" = "Palm tree";
+"Flugzeug" = "Airplane";
+"Kein Symbol" = "No icon";
+
+/* Presets, Kategorien */
+"Silvester & Neujahr" = "New Year";
+"Winter" = "Winter";
+"Valentinstag & Liebe" = "Valentine’s Day & Love";
+"Fasching" = "Carnival";
+"Ostern" = "Easter";
+"Frühling & Sommer" = "Spring & Summer";
+"Herbst & Halloween" = "Autumn & Halloween";
+"Weihnachten" = "Christmas";
+"Geburtstag & Feiern" = "Birthday & Parties";
+"Alltag" = "Everyday";
+"Effekte" = "Effects";
+
+/* Presets, Motive */
+"Christbaum" = "Christmas tree";
+"Frohe Weihnachten" = "Merry Christmas";
+"Schlitten" = "Sleigh";
+"Adventkerzen" = "Advent candles";
+"Lichterkette" = "Fairy lights";
+"Countdown" = "Countdown";
+"Guten Rutsch" = "Year in fireworks";
+"Prosit Neujahr" = "Happy New Year";
+"Sekt" = "Champagne";
+"Glücksbringer" = "Good luck";
+"Countdown Neujahr" = "New Year countdown";
+"Schneefall" = "Snowfall";
+"Schneemann" = "Snowman";
+"Pinguine" = "Penguins";
+"Skifahrer" = "Skier";
+"Herzschlag" = "Heartbeat";
+"Herzregen" = "Raining hearts";
+"Hab dich lieb" = "I love you";
+"Pfeil ins Herz" = "Cupid’s arrow";
+"Konfetti" = "Confetti";
+"Luftschlangen" = "Streamers";
+"Clown" = "Clown";
+"Frohe Ostern" = "Happy Easter";
+"Ostereier" = "Easter eggs";
+"Osterhase" = "Easter bunny";
+"Küken" = "Chicks";
+"Blumenwiese" = "Flower meadow";
+"Regenschauer" = "Rain shower";
+"Sonne und Meer" = "Sun and sea";
+"Palmenstrand" = "Palm beach";
+"Blätterfall" = "Falling leaves";
+"Kürbisse" = "Pumpkins";
+"Geister" = "Ghosts";
+"Fledermäuse" = "Bats";
+"Happy Halloween" = "Happy Halloween";
+"Alles Gute" = "Happy Birthday";
+"Geburtstagstorte" = "Birthday cake";
+"Luftballons" = "Balloons";
+"Disco" = "Disco";
+"Danke" = "Thanks";
+"Willkommen" = "Welcome";
+"Kaffeepause" = "Coffee break";
+"Gleich zurück" = "Back soon";
+"Bitte Ruhe" = "Quiet please";
+"On Air" = "On air";
+"Feierabend" = "After work";
+"Kaminfeuer" = "Fireplace";
+"Aquarium" = "Aquarium";
+"Regenbogen" = "Rainbow";
+"Matrix" = "Matrix";
+"Sternenflug" = "Starflight";
+"Equalizer" = "Equalizer";
+
+/* Installation */
+"Pixel Display installieren?" = "Install Pixel Display?";
+"Pixel Display aktualisieren?" = "Update Pixel Display?";
+"Installiert ist Version {0}, diese hier ist {1}. Die bisherige App kommt in den Papierkorb. Deine Einstellungen bleiben erhalten." = "Version {0} is installed, this one is {1}. The current app is moved to the Trash. Your settings are kept.";
+"Die App wird in den Ordner „Programme“ gelegt und danach geöffnet." = "The app is placed in the Applications folder and then opened.";
+"Installieren" = "Install";
+"Jetzt aktualisieren" = "Update now";
+"Nur hier öffnen" = "Just open here";
+"Die Installation hat nicht geklappt." = "The installation did not work.";
+"Du kannst die App auch selbst in den Ordner „Programme“ ziehen." = "You can also drag the app to the Applications folder yourself.";
+"Pixel Display läuft noch. Bitte beende die App und versuche es noch einmal." = "Pixel Display is still running. Please quit the app and try again.";

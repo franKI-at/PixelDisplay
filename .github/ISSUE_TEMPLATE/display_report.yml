@@ -1,0 +1,30 @@
+name: Display report / Display-Bericht
+description: Tell us how your display works with the app / Berichte, wie dein Display mit der App läuft
+labels: [display]
+body:
+  - type: input
+    id: display
+    attributes:
+      label: Size, device type and firmware / Größe, Gerätetyp und Firmware
+      description: "Settings › Device, with the display connected / Einstellungen › Gerät, bei verbundenem Display"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Brand or shop name / Marke oder Handelsname
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works? / Was funktioniert?
+      options:
+        - label: Text
+        - label: Images / Bilder
+        - label: GIFs and presets / GIFs und Presets
+        - label: Live drawing / Live-Zeichnen
+        - label: Clock / Uhr
+        - label: Slots / Speicherplätze
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / Anmerkungen

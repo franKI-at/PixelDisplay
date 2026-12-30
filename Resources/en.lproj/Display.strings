@@ -1,0 +1,30 @@
+/* Texte der Presets auf dem Display. | trennt die beiden Zeilen, {n} und {y} stehen für Tage und Jahr.
+   Kurz halten: Ein Zeichen braucht etwa 6 der 64 Pixel. ./test.sh meldet zu lange Texte. */
+"Prosit|Neujahr!" = "Happy|New Year!";
+"Prost!" = "Cheers!";
+"Viel|Glück" = "Good|luck";
+"Prosit|{y}!" = "Happy|{y}!";
+"{y} in|1 Tag" = "{y} in|1 day";
+"{y} in|{n} Tagen" = "{y} in|{n} days";
+"Hab dich|lieb" = "I love|you";
+"Fasching!" = "Carnival!";
+"Frohe|Ostern" = "Happy|Easter";
+"Happy|Halloween" = "Happy|Halloween";
+"Alles|Gute!" = "Happy|B-Day!";
+"Danke!" = "Thanks!";
+"Willkommen" = "Welcome";
+"Kaffee|Pause" = "Coffee|break";
+"Gleich|zurück" = "Back|soon";
+"Bitte|Ruhe" = "Quiet|please";
+"Feier|abend" = "After|work";
+"Frohe|Weihnachten" = "Merry|Christmas";
+"Heute ist|Weihnacht" = "Today is|X-mas!";
+"Noch 1|Tag" = "1 day|to go";
+"Noch {n}|Tage" = "{n} days|to go";
+
+/* Eigene Countdowns. Bei zwei Fassungen ist die zweite die kurze, falls der Platz nicht reicht. */
+"heute!" = "today!";
+"morgen" = "tomorrow";
+"gestern" = "yesterday";
+"in {n} Tagen|{n} Tage" = "in {n} days|{n} days";
+"vor {n} Tagen|+{n} Tage" = "{n} days ago|+{n} days";
