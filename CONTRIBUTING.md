@@ -9,6 +9,9 @@ Before opening a pull request, run:
 bash test.sh
 ```
 
+If you changed anything in `Sources/PixelCore`, `Resources` or `windows`, also run `bash windows/test.sh` (needs a Mac and the .NET SDK 10).
+It compares the Windows app with the Mac app.
+
 No display is needed for the tests. If you could try your change on a real display, mention its size.
 
 ## Reporting a display
@@ -28,7 +31,8 @@ right-hand side in `Resources/<language>.lproj`, or simply open an issue.
 3. Keep the texts in `Display.strings` short: a character takes about 6 of the 64 pixels.
 4. Run `bash test.sh`. It reports missing entries, wrong placeholders and texts wider than the display.
 
-The app finds the new language by itself.
+The Mac app finds the new language by itself. For the Windows app, also translate `windows/App/Strings/en.strings` and add the code to
+`Language.Available` in `windows/App/Models.cs` and to the list in `windows/strings-check.py`.
 
 ## Adding a preset
 
@@ -36,3 +40,5 @@ The app finds the new language by itself.
 2. Add it to the list of its category in the same file.
 3. Add its name to `Localizable.strings`, and any text it draws to `Display.strings`, in every language folder.
 4. Run `bash test.sh`. A preset has to stay below 12 KB so that it transfers in one block.
+5. Add the same drawing function to `windows/Core/Motifs.cs`, then run `bash windows/test.sh --update`. If you do not know C#, leave this
+   step to me and mention it in the pull request.

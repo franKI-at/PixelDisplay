@@ -1,4 +1,6 @@
 build/
+windows/**/bin/
+windows/**/obj/
 *.dmg
 .DS_Store
 ._*

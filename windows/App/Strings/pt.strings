@@ -1,0 +1,18 @@
+/* Texte, die es nur in der Windows-App gibt */
+"Automatisch (wie Windows)" = "Automático (como o Windows)";
+"Beim Senden wählst du unten links einen Platz. Der Inhalt bleibt dann im Display gespeichert, auch ohne PC. Die Vorschau zeigt, was zuletzt von diesem PC kam: Das Display lässt sich nicht auslesen, Änderungen vom iPhone erscheinen hier nicht." = "Ao enviar, escolha uma memória no canto inferior esquerdo. O conteúdo fica salvo no display, mesmo sem o PC. A prévia mostra o último envio deste PC: o display não pode ser lido, por isso as mudanças feitas no iPhone não aparecem aqui.";
+"Bluetooth wird gestartet …" = "Iniciando o Bluetooth …";
+"Claude Code wurde auf diesem PC nicht gefunden. Installiere die Claude-App oder Claude Code." = "O Claude Code não foi encontrado neste PC. Instale o app Claude ou o Claude Code.";
+"Deine Einstellungen und Vorschauen bleiben auf dem PC, falls du die App später wieder installierst." = "Seus ajustes e prévias ficam no PC, caso você instale o app novamente mais tarde.";
+"Die App sammelt keine Daten. Inhalte gehen per Bluetooth direkt an das Display, Einstellungen und Vorschauen bleiben auf diesem PC. Das Internet brauchen nur zwei Funktionen: Die Suche nach Updates fragt GitHub, das dabei wie jede Website deine IP-Adresse sieht. Für die Claude-Limits startet die App Claude Code, das sie bei Anthropic abfragt." = "O app não coleta dados. Os conteúdos vão direto para o display por Bluetooth; ajustes e prévias ficam neste PC. Só duas funções precisam da internet: a busca de atualizações consulta o GitHub, que vê seu endereço IP como qualquer site. Para os limites do Claude, o app executa o Claude Code, que os consulta na Anthropic.";
+"Die App wird für dein Benutzerkonto eingerichtet, erscheint im Startmenü und wird danach geöffnet." = "O app é instalado para a sua conta de usuário, aparece no menu Iniciar e depois é aberto.";
+"Dieser PC unterstützt kein Bluetooth LE" = "Este PC não é compatível com Bluetooth LE";
+"Du findest es rechts unten neben der Uhr, eventuell hinter dem kleinen Pfeil. Mit der rechten Maustaste kannst du es dort beenden." = "Ele fica no canto inferior direito, ao lado do relógio, talvez atrás da setinha. Com o botão direito você pode encerrá-lo ali.";
+"Einmalig bei Claude anmelden, damit die App deine Limits abfragen kann. Es öffnet sich ein Fenster der Eingabeaufforderung und danach dein Browser." = "Entre no Claude uma única vez para que o app possa consultar seus limites. Abre-se uma janela do Prompt de Comando e depois o navegador.";
+"Entfernen" = "Desinstalar";
+"Installiere die App zuerst. Beim nächsten Öffnen der heruntergeladenen Datei bietet sie es an." = "Instale o app primeiro. Ele oferece isso na próxima vez que você abrir o arquivo baixado.";
+"Installiert ist Version {0}, diese hier ist {1}. Deine Einstellungen bleiben erhalten." = "A versão {0} está instalada, esta é a {1}. Seus ajustes são mantidos.";
+"PNG, JPEG, WebP oder animiertes GIF" = "PNG, JPEG, WebP ou GIF animado";
+"Pixel Display entfernen?" = "Desinstalar o Pixel Display?";
+"Pixel Display läuft weiter" = "O Pixel Display continua em execução";
+"Verstanden" = "Entendi";

@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Version>0.808</Version>
+    <!-- Bauergebnisse außerhalb des Projektordners: Auf exFAT legt macOS neben jede Datei eine ._-Datei. -->
+    <ArtifactsPath Condition="'$(PIXELDISPLAY_OUT)' != ''">$(PIXELDISPLAY_OUT)</ArtifactsPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/._*</DefaultItemExcludes>
+    <!-- Keine Pfade des Rechners, auf dem gebaut wurde, in den fertigen Dateien. -->
+    <DebugType>embedded</DebugType>
+    <PathMap>$(MSBuildThisFileDirectory)=/src/</PathMap>
+    <PathMap Condition="'$(PIXELDISPLAY_OUT)' != ''">$(PathMap),$(PIXELDISPLAY_OUT)=/out</PathMap>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>

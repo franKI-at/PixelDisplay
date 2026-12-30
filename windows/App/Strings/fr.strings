@@ -1,0 +1,18 @@
+/* Texte, die es nur in der Windows-App gibt */
+"Automatisch (wie Windows)" = "Automatique (comme Windows)";
+"Beim Senden wählst du unten links einen Platz. Der Inhalt bleibt dann im Display gespeichert, auch ohne PC. Die Vorschau zeigt, was zuletzt von diesem PC kam: Das Display lässt sich nicht auslesen, Änderungen vom iPhone erscheinen hier nicht." = "À l’envoi, choisissez un emplacement en bas à gauche. Le contenu reste alors enregistré dans l’écran, même sans le PC. L’aperçu montre le dernier envoi depuis ce PC : l’écran ne peut pas être lu, les modifications faites sur l’iPhone n’apparaissent donc pas ici.";
+"Bluetooth wird gestartet …" = "Démarrage du Bluetooth …";
+"Claude Code wurde auf diesem PC nicht gefunden. Installiere die Claude-App oder Claude Code." = "Claude Code est introuvable sur ce PC. Installez l’app Claude ou Claude Code.";
+"Deine Einstellungen und Vorschauen bleiben auf dem PC, falls du die App später wieder installierst." = "Vos réglages et aperçus restent sur le PC, au cas où vous réinstalleriez l’app plus tard.";
+"Die App sammelt keine Daten. Inhalte gehen per Bluetooth direkt an das Display, Einstellungen und Vorschauen bleiben auf diesem PC. Das Internet brauchen nur zwei Funktionen: Die Suche nach Updates fragt GitHub, das dabei wie jede Website deine IP-Adresse sieht. Für die Claude-Limits startet die App Claude Code, das sie bei Anthropic abfragt." = "L’app ne collecte aucune donnée. Les contenus vont directement à l’écran par Bluetooth ; les réglages et aperçus restent sur ce PC. Seules deux fonctions ont besoin d’Internet : la recherche de mises à jour interroge GitHub, qui voit votre adresse IP comme tout site web. Pour les limites Claude, l’app lance Claude Code, qui les demande à Anthropic.";
+"Die App wird für dein Benutzerkonto eingerichtet, erscheint im Startmenü und wird danach geöffnet." = "L’app est installée pour votre compte utilisateur, apparaît dans le menu Démarrer, puis s’ouvre.";
+"Dieser PC unterstützt kein Bluetooth LE" = "Ce PC ne prend pas en charge le Bluetooth LE";
+"Du findest es rechts unten neben der Uhr, eventuell hinter dem kleinen Pfeil. Mit der rechten Maustaste kannst du es dort beenden." = "Vous la trouverez en bas à droite près de l’horloge, éventuellement derrière la petite flèche. Un clic droit permet de la quitter.";
+"Einmalig bei Claude anmelden, damit die App deine Limits abfragen kann. Es öffnet sich ein Fenster der Eingabeaufforderung und danach dein Browser." = "Connectez-vous une seule fois à Claude pour que l’app puisse consulter vos limites. Une fenêtre d’invite de commandes s’ouvre, puis votre navigateur.";
+"Entfernen" = "Désinstaller";
+"Installiere die App zuerst. Beim nächsten Öffnen der heruntergeladenen Datei bietet sie es an." = "Installez d’abord l’app. Elle le propose à la prochaine ouverture du fichier téléchargé.";
+"Installiert ist Version {0}, diese hier ist {1}. Deine Einstellungen bleiben erhalten." = "La version {0} est installée, celle-ci est la {1}. Vos réglages sont conservés.";
+"PNG, JPEG, WebP oder animiertes GIF" = "PNG, JPEG, WebP ou GIF animé";
+"Pixel Display entfernen?" = "Désinstaller Pixel Display ?";
+"Pixel Display läuft weiter" = "Pixel Display reste actif";
+"Verstanden" = "Compris";

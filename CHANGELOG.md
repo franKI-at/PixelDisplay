@@ -2,6 +2,12 @@
 
 Versions count up in steps of 0.001 until the 1.0 release.
 
+## 0.808 – 2026-12-30
+
+- New: Pixel Display for Windows 10 and 11, with the same features and languages as the Mac app
+- Not tested on Windows yet: the Claude limits
+- The Mac app is unchanged apart from its version number
+
 ## 0.807 – 2026-12-30
 
 - Updates: the app looks for a new version once a day, then downloads and installs it with one click. The search can be turned off in Settings.

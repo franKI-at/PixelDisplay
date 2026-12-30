@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- net10.0 dient nur zum Ansehen der Oberfläche auf anderen Systemen, dort mit simuliertem Display. -->
+    <TargetFrameworks>net10.0-windows10.0.19041.0;net10.0</TargetFrameworks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <SupportedOSPlatformVersion Condition="$(TargetFramework.Contains('-windows'))">10.0.19041.0</SupportedOSPlatformVersion>
+    <AssemblyName>PixelDisplay</AssemblyName>
+    <RootNamespace>PixelDisplay</RootNamespace>
+    <Product>Pixel Display</Product>
+    <AssemblyTitle>Pixel Display</AssemblyTitle>
+    <Company>franKI-at</Company>
+    <Copyright>© 2026 franKI-at</Copyright>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ApplicationIcon>Assets/PixelDisplay.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained Condition="'$(RuntimeIdentifier)' != ''">true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <!-- Für Tests des Updaters: -p:UpdateTest=true -->
+    <DefineConstants Condition="'$(UpdateTest)' == 'true'">$(DefineConstants);UPDATE_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj" />
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.2" />
+    <PackageReference Include="Material.Icons" Version="3.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../Resources/*.lproj/Localizable.strings;../../Resources/*.lproj/Display.strings" LogicalName="$([System.IO.Path]::GetFileNameWithoutExtension($([System.IO.Path]::GetDirectoryName('%(FullPath)')))).%(Filename)" />
+    <EmbeddedResource Include="Strings/*.strings" Exclude="Strings/._*" LogicalName="%(Filename).Windows" />
+    <EmbeddedResource Include="../../LICENSE" LogicalName="LICENSE" />
+    <EmbeddedResource Include="../../THIRD_PARTY_LICENSES.txt" LogicalName="THIRD_PARTY_LICENSES" />
+    <EmbeddedResource Include="../THIRD_PARTY_LICENSES.txt" LogicalName="THIRD_PARTY_LICENSES_WINDOWS" />
+    <EmbeddedResource Include="Assets/PixelDisplay.png" LogicalName="Icon" />
+  </ItemGroup>
+</Project>
